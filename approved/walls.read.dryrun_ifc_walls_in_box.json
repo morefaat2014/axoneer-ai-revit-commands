@@ -1,0 +1,115 @@
+{
+  "definition": {
+    "commandId": "walls.read.dryrun_ifc_walls_in_box",
+    "name": "Dry Run IFC Walls In Box",
+    "description": "Saved automatically from a script that ran successfully.",
+    "aiDescription": "Script kept automatically after it ran successfully. Review its metadata before relying on it.",
+    "examples": [
+      "run the saved script walls.read.dryrun_ifc_walls_in_box"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [
+      {
+        "name": "linkId",
+        "type": "Integer",
+        "description": "Script argument 'linkId'. Example: 517136.",
+        "required": false,
+        "default": 517136
+      },
+      {
+        "name": "levelId",
+        "type": "Integer",
+        "description": "Script argument 'levelId'. Example: 346643.",
+        "required": false,
+        "default": 346643
+      },
+      {
+        "name": "xmin",
+        "type": "Number",
+        "description": "Script argument 'xmin'. Example: 40700.",
+        "required": false,
+        "default": -10000000
+      },
+      {
+        "name": "xmax",
+        "type": "Number",
+        "description": "Script argument 'xmax'. Example: 80700.",
+        "required": false,
+        "default": 10000000
+      },
+      {
+        "name": "ymin",
+        "type": "Number",
+        "description": "Script argument 'ymin'. Example: 7373.",
+        "required": false,
+        "default": -10000000
+      },
+      {
+        "name": "ymax",
+        "type": "Number",
+        "description": "Script argument 'ymax'. Example: 17900.",
+        "required": false,
+        "default": 10000000
+      },
+      {
+        "name": "prefix",
+        "type": "String",
+        "description": "Script argument 'prefix'. Example: \"IFC-RES2-\".",
+        "required": false,
+        "default": "IFC-RES2-"
+      },
+      {
+        "name": "baseAtLevel",
+        "type": "Boolean",
+        "description": "Script argument 'baseAtLevel'. Example: true.",
+        "required": false,
+        "default": true
+      },
+      {
+        "name": "dryRun",
+        "type": "Boolean",
+        "description": "Script argument 'dryRun'. Example: true.",
+        "required": false,
+        "default": true
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.0",
+    "author": "mrafaatFK2S3",
+    "source": "AiGenerated",
+    "codeReference": "user-library:walls.read.dryrun_ifc_walls_in_box",
+    "lastModifiedUtc": "2026-12-05T00:37:12.1932874Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "int linkId=(int)Tama.Args.Get(args,\"linkId\",517136L);\nint levelId=(int)Tama.Args.Get(args,\"levelId\",346643L);\ndouble x0=Tama.Args.Get(args,\"xmin\",-1e7)/304.8, x1=Tama.Args.Get(args,\"xmax\",1e7)/304.8;\ndouble y0=Tama.Args.Get(args,\"ymin\",-1e7)/304.8, y1=Tama.Args.Get(args,\"ymax\",1e7)/304.8;\nstring prefix=Tama.Args.Get(args,\"prefix\",\"IFC-RES2-\");\nbool baseAtLevel=Tama.Args.Get(args,\"baseAtLevel\",true);\nbool dry=Tama.Args.Get(args,\"dryRun\",true);\nvar li=(RevitLinkInstance)doc.GetElement(new ElementId(linkId));\nvar ld=li.GetLinkDocument(); var T=li.GetTotalTransform();\nvar lvl=(Level)doc.GetElement(new ElementId(levelId));\nvar levels=new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>().OrderBy(l=>l.Elevation).ToList();\nvar done=new HashSet<string>();\nforeach(var w in new FilteredElementCollector(doc).OfClass(typeof(Wall))){ var c=w.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString(); if(c!=null&&c.StartsWith(prefix)) done.Add(c.Substring(prefix.Length)); }\ndouble eps=1/304.8;\nvar items=new List<Dictionary<string,object>>(); var skipped=new List<object>();\nforeach(var e in new FilteredElementCollector(ld).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType()){\n var bb=e.get_BoundingBox(null); if(bb==null) continue;\n var ha=T.OfPoint(bb.Min); var hb=T.OfPoint(bb.Max);\n if(Math.Max(ha.Y,hb.Y)<y0-eps||Math.Min(ha.Y,hb.Y)>y1+eps||Math.Max(ha.X,hb.X)<x0-eps||Math.Min(ha.X,hb.X)>x1+eps) continue;\n Level best=null; foreach(var l in levels) if(l.Elevation<=bb.Min.Z+300/304.8) best=l;\n if(best==null||best.Id.IntegerValue!=levelId) continue;\n string guid=e.LookupParameter(\"IfcGUID\")?.AsString()??(\"EID\"+e.Id.IntegerValue);\n string nm=e.Name; int k=nm.LastIndexOf('-'); string tn=k>0?nm.Substring(0,k):nm;\n if(done.Contains(guid)){ skipped.Add(new{id=e.Id.IntegerValue,why=\"already copied\"}); continue;}\n var ge=e.get_Geometry(new Options{DetailLevel=ViewDetailLevel.Fine});\n var sols=new List<Solid>(); Curve ax=null;\n foreach(var o in ge){ if(o is Solid s&&s.Volume>1e-6) sols.Add(s); else if(o is Curve cv) ax=cv; else if(o is GeometryInstance gi) foreach(var o2 in gi.GetInstanceGeometry()){ if(o2 is Solid s2&&s2.Volume>1e-6) sols.Add(s2); else if(o2 is Curve c2) ax=c2;} }\n if(sols.Count==0){ skipped.Add(new{id=e.Id.IntegerValue,guid,why=\"no solid\"}); continue;}\n var pts=new List<XYZ>(); foreach(var s in sols) foreach(Edge ed in s.Edges) foreach(var p in ed.Tessellate()) pts.Add(T.OfPoint(p));\n double zlo=pts.Min(p=>p.Z), zhi=pts.Max(p=>p.Z);\n double elev=best.Elevation; Curve loc=null; double th=0;\n if(ax==null||ax is Line){\n   XYZ dd,nn;\n   if(ax==null){ PlanarFace big=null; double ba=0; foreach(var s in sols) foreach(Face f in s.Faces){ var pf=f as PlanarFace; if(pf!=null&&Math.Abs(pf.FaceNormal.Z)<0.01&&pf.Area>ba){ba=pf.Area;big=pf;} }\n     if(big==null){ skipped.Add(new{id=e.Id.IntegerValue,guid,why=\"no axis, no planar side face\"}); continue;}\n     nn=T.OfVector(big.FaceNormal); nn=new XYZ(nn.X,nn.Y,0).Normalize(); dd=new XYZ(-nn.Y,nn.X,0); }\n   else { var L=(Line)ax.CreateTransformed(T); dd=new XYZ(L.Direction.X,L.Direction.Y,0).Normalize(); nn=new XYZ(-dd.Y,dd.X,0); }\n   double a0=pts.Min(p=>p.DotProduct(dd)),a1=pts.Max(p=>p.DotProduct(dd)),n0=pts.Min(p=>p.DotProduct(nn)),n1=pts.Max(p=>p.DotProduct(nn));\n   th=n1-n0; var basep=nn*((n0+n1)/2);\n   loc=Line.CreateBound(new XYZ((basep+dd*a0).X,(basep+dd*a0).Y,elev),new XYZ((basep+dd*a1).X,(basep+dd*a1).Y,elev));\n } else if(ax is Arc){\n   var A=(Arc)ax.CreateTransformed(T); var cen=new XYZ(A.Center.X,A.Center.Y,0);\n   double r0=pts.Min(p=>new XYZ(p.X-cen.X,p.Y-cen.Y,0).GetLength()), r1=pts.Max(p=>new XYZ(p.X-cen.X,p.Y-cen.Y,0).GetLength());\n   th=r1-r0; double rm=(r0+r1)/2;\n   Func<XYZ,XYZ> pr=q=>{ var v=new XYZ(q.X-cen.X,q.Y-cen.Y,0).Normalize(); return new XYZ(cen.X+v.X*rm,cen.Y+v.Y*rm,elev);};\n   loc=Arc.Create(pr(A.GetEndPoint(0)),pr(A.GetEndPoint(1)),pr(A.Evaluate(0.5,true)));\n } else { skipped.Add(new{id=e.Id.IntegerValue,guid,why=\"axis type \"+ax.GetType().Name}); continue; }\n bool trimmed=false;\n if(loc is Line){\n   var p0=loc.GetEndPoint(0); var p1=loc.GetEndPoint(1); var dv=p1-p0;\n   double ta=0,tb=1; bool outside=false;\n   double[] pp={-dv.X,dv.X,-dv.Y,dv.Y}; double[] qq={p0.X-(x0-eps),(x1+eps)-p0.X,p0.Y-(y0-eps),(y1+eps)-p0.Y};\n   for(int i=0;i<4;i++){ if(Math.Abs(pp[i])<1e-12){ if(qq[i]<0) outside=true; } else { double r=qq[i]/pp[i]; if(pp[i]<0) ta=Math.Max(ta,r); else tb=Math.Min(tb,r);} }\n   double Lin=outside||tb<=ta?0:(tb-ta)*loc.Length;\n   if(Lin<50/304.8){ skipped.Add(new{id=e.Id.IntegerValue,guid,n=tn,why=\"axis outside box (or <50mm inside)\"}); continue;}\n   if(Lin<0.5*loc.Length && Lin<1000/304.8){ skipped.Add(new{id=e.Id.IntegerValue,guid,n=tn,inMm=Math.Round(Lin*304.8),lenMm=Math.Round(loc.Length*304.8),why=\"mostly outside box\"}); continue;}\n   if(ta>1e-9||tb<1-1e-9){ trimmed=true; loc=Line.CreateBound(p0+dv*ta,p0+dv*tb);}\n } else {\n   bool inb=true; foreach(var q in new[]{loc.GetEndPoint(0),loc.GetEndPoint(1),loc.Evaluate(0.5,true)}) if(q.Y<y0-eps||q.Y>y1+eps||q.X<x0-eps||q.X>x1+eps) inb=false;\n   if(!inb){ skipped.Add(new{id=e.Id.IntegerValue,guid,why=\"arc crosses box edge - not trimmed\"}); continue;}\n }\n double thmm=Math.Round(th*304.8/5)*5; if(thmm<5) thmm=5;\n string u=tn.ToUpper().Replace(\"BASIC WALL-\",\"\"); string mat=(e.LookupParameter(\"IfcMaterial\")?.AsString()??\"\").ToUpper();\n string cls = u.Contains(\"PLASTER\")?\"Plaster\": u.Contains(\"RC FILL\")?\"Concrete\": u.Contains(\"SB\")?\"Block\": u.Contains(\"AC\")?\"Concrete\": (mat.Contains(\"ACC\")||mat.Contains(\"CONCRETE\"))?\"Concrete\": thmm<=30?\"Plaster\":\"Block\";\n double off=baseAtLevel?0:zlo-elev; double h=zhi-elev-off;\n items.Add(new Dictionary<string,object>{{\"eid\",e.Id.IntegerValue},{\"guid\",guid},{\"src\",tn},{\"type\",\"RES_\"+cls+\" \"+thmm+\"mm\"},{\"cls\",cls},{\"th\",thmm},{\"curve\",loc},{\"off\",off},{\"h\",h},{\"trimmed\",trimmed}});\n}\nvar typeCounts=items.GroupBy(i=>(string)i[\"type\"]).ToDictionary(g=>g.Key,g=>g.Count());\nvar trimmedList=items.Where(i=>(bool)i[\"trimmed\"]).Select(i=>i[\"eid\"]+\" \"+i[\"src\"]).ToList();\nvar skippedReal=skipped.Where(s=>!s.ToString().Contains(\"already copied\")).ToList(); int already=skipped.Count-skippedReal.Count;\nif(dry) return new{level=lvl.Name, candidates=items.Count, trimmed=trimmedList, arcs=items.Count(i=>i[\"curve\"] is Arc), typeCounts, already, heights=items.GroupBy(i=>Math.Round((double)i[\"h\"]*304.8)).Select(g=>g.Key+\":\"+g.Count()), skipped=skippedReal};\nFunc<string,Material> getMat=(n)=>new FilteredElementCollector(doc).OfClass(typeof(Material)).Cast<Material>().FirstOrDefault(m=>m.Name==n);\nvar plMat=getMat(\"Plaster\"); if(plMat==null){ plMat=(Material)doc.GetElement(Material.Create(doc,\"Plaster\")); }\nvar matFor=new Dictionary<string,ElementId>{{\"Block\",getMat(\"Concrete Masonry Units\").Id},{\"Concrete\",getMat(\"Concrete, Cast In Situ\").Id},{\"Plaster\",plMat.Id}};\nvar baseWt=(WallType)doc.GetElement(new ElementId(434074));\nvar wtypes=new FilteredElementCollector(doc).OfClass(typeof(WallType)).Cast<WallType>().ToList();\nvar tmap=new Dictionary<string,WallType>(); var typesCreated=new List<string>();\nforeach(var g in items.GroupBy(i=>(string)i[\"type\"])){\n var wt=wtypes.FirstOrDefault(w=>w.Name==g.Key);\n if(wt==null){ var f=g.First(); wt=(WallType)baseWt.Duplicate(g.Key);\n   wt.SetCompoundStructure(CompoundStructure.CreateSingleLayerCompoundStructure(MaterialFunctionAssignment.Structure,(double)f[\"th\"]/304.8,matFor[(string)f[\"cls\"]]));\n   var fp=wt.get_Parameter(BuiltInParameter.FUNCTION_PARAM); if(fp!=null&&!fp.IsReadOnly) fp.Set(0); typesCreated.Add(g.Key);}\n tmap[g.Key]=wt; }\nvar batch=Tama.Batch.ForEach(doc, items, it=>{\n  var w=Wall.Create(doc,(Curve)it[\"curve\"],tmap[(string)it[\"type\"]].Id,lvl.Id,(double)it[\"h\"],(double)it[\"off\"],false,false);\n  w.get_Parameter(BuiltInParameter.WALL_KEY_REF_PARAM).Set(0);\n  w.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).Set(prefix+(string)it[\"guid\"]);\n  return w.Id; }, new Tama.BatchOptions{Name=\"IFC walls box \"+lvl.Name});\nreturn new{level=lvl.Name, candidates=items.Count, created=batch.Succeeded, failed=batch.Failed, trimmed=trimmedList, typesCreated, typeCounts, already, skipped=skippedReal};",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T15:19:19.292Z"
+}

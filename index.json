@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "catalogVersion": "20261206-151858",
-  "generatedUtc": "2026-12-06T15:18:58.348Z",
+  "catalogVersion": "20261206-151920",
+  "generatedUtc": "2026-12-06T15:19:20.850Z",
   "commands": [
     {
       "commandId": "annotations.modify.delete_dimension_by_id",
@@ -576,6 +576,13 @@
       "sha256": "eaf0db838485097a2e65fdc09f5f7d51ed0d745fd641c6d1054b4cce25d05ef4",
       "sizeBytes": 4987,
       "version": "1.0.1"
+    },
+    {
+      "commandId": "walls.read.dryrun_ifc_walls_in_box",
+      "file": "approved/walls.read.dryrun_ifc_walls_in_box.json",
+      "sha256": "05b0dfb40f6b461c5a00179f757221015eafa0f2fbd224dac4d9ef2b8c1e6f30",
+      "sizeBytes": 11659,
+      "version": "1.0.0"
     },
     {
       "commandId": "walls.read.wall_inserts_by_ids",
