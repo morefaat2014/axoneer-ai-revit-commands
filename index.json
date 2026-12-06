@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "catalogVersion": "20261206-151920",
-  "generatedUtc": "2026-12-06T15:19:20.850Z",
+  "catalogVersion": "20261206-161605",
+  "generatedUtc": "2026-12-06T16:16:05.809Z",
   "commands": [
     {
       "commandId": "annotations.modify.delete_dimension_by_id",
@@ -9,6 +9,13 @@
       "sha256": "72f210fb9b462b29dd9cca1deaee873639324fe07dae43bf69b5de7d334af132",
       "sizeBytes": 2327,
       "version": "1.0.0"
+    },
+    {
+      "commandId": "annotations.read.list_text_note_types",
+      "file": "approved/annotations.read.list_text_note_types.json",
+      "sha256": "8ae6ed5f0f39a945c258a692dd45bcb14516624490bfe3565171b53aa8e2ad80",
+      "sizeBytes": 1737,
+      "version": "1.0.1"
     },
     {
       "commandId": "areas.modify.copy_area_parameter_by_level_and_name",
@@ -39,6 +46,13 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "columns.read.list_structural_columns",
+      "file": "approved/columns.read.list_structural_columns.json",
+      "sha256": "d40f999a54a034d7509143bff9a52b302a1903cad1bd44f3ff7740dab0d53034",
+      "sizeBytes": 2857,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "doors.read.check_swing_and_hinge_vs_comments",
       "file": "approved/doors.read.check_swing_and_hinge_vs_comments.json",
       "sha256": "03182b1828c4c64aae347a586241faae949a0b927f16dd633e4f73bdba6e68a6",
@@ -48,9 +62,16 @@
     {
       "commandId": "doors.read.dryrun_ifc_doors_in_box",
       "file": "approved/doors.read.dryrun_ifc_doors_in_box.json",
-      "sha256": "5708fe3316c5ad8dab67baa454998f7a0d674db10b8e0e450e90bcff2806ab0d",
-      "sizeBytes": 11994,
-      "version": "1.0.0"
+      "sha256": "55e341dc0fb6f2f346a7f31ea5563e5d0d1de2ac26329e4e49b3f238e0a2d570",
+      "sizeBytes": 10056,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "elements.read.elements_in_box",
+      "file": "approved/elements.read.elements_in_box.json",
+      "sha256": "90c593f490788867d72690a7aed8fe201938d38fbb00c359b748577021f1e255",
+      "sizeBytes": 3700,
+      "version": "1.0.1"
     },
     {
       "commandId": "elements.read.find_imported_geometry_candidates",
@@ -79,6 +100,13 @@
       "sha256": "1b4f2f11c4dcc68c0fa7d8149683cc10ee816137eef1eaad5649489b681c87c0",
       "sizeBytes": 3065,
       "version": "1.0.0"
+    },
+    {
+      "commandId": "elements.read.level_elements_inside_polygon",
+      "file": "approved/elements.read.level_elements_inside_polygon.json",
+      "sha256": "932a96dc2cfbe5ed7f7b46977cd283165ad89a243aa267b4b6d1f78be4d805ed",
+      "sizeBytes": 3117,
+      "version": "1.0.1"
     },
     {
       "commandId": "families.read.find_instances_by_family_keyword",
@@ -151,6 +179,34 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "floors.read.floors_by_level_and_openings",
+      "file": "approved/floors.read.floors_by_level_and_openings.json",
+      "sha256": "d0357665e494b22b8de9645da3d3ba780e2e90665797e62ae93ab7f4e38d4962",
+      "sizeBytes": 4225,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "floors.read.slab_top_edges_in_region",
+      "file": "approved/floors.read.slab_top_edges_in_region.json",
+      "sha256": "556fef5a84461e1a03880b91cf5d60ebee75b3dc100f1c60159cfe82f121903a",
+      "sizeBytes": 3456,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "floors.read.structural_slab_check",
+      "file": "approved/floors.read.structural_slab_check.json",
+      "sha256": "ea3f0ae9aaa140d0728d6d3559779d47273967d83a1bbce58f15b45cb99ccb51",
+      "sizeBytes": 2926,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "grids.create.additional_grids_from_cad",
+      "file": "approved/grids.create.additional_grids_from_cad.json",
+      "sha256": "b7d6240b78e03628b07fe919c42c84ef817b2c2d89349894762ab904187b550d",
+      "sizeBytes": 3899,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "lines.execute.draw_pavement_edges",
       "file": "approved/lines.execute.draw_pavement_edges.json",
       "sha256": "c8f26a748a02960b4d6c5c0764d31a6d7760f59cdf02f9bd87b24f0e9721b7da",
@@ -193,6 +249,13 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "lines.read.lines_in_active_view",
+      "file": "approved/lines.read.lines_in_active_view.json",
+      "sha256": "9af7ac98e2f0796f3b1b96b75ff2bd9f0acaddf0a6b7d62f6c9b91c54eac02ff",
+      "sizeBytes": 2122,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "lines.read.setback_lines_vs_plot_edges",
       "file": "approved/lines.read.setback_lines_vs_plot_edges.json",
       "sha256": "72b28238d0b970cda4d1e55604018fa6040defacaff8fb7844d347f89e6a2494",
@@ -214,6 +277,13 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "links.modify.override_link_line_weight_active_view",
+      "file": "approved/links.modify.override_link_line_weight_active_view.json",
+      "sha256": "d45c51d156396080ca6245467667cef1b1264397791254279ae39222427f1d38",
+      "sizeBytes": 2286,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "links.modify.place_host_link_for_acquire_by_site_values",
       "file": "approved/links.modify.place_host_link_for_acquire_by_site_values.json",
       "sha256": "8bb40e80450d019d480661b4d48794b2210c1ffd46d69db68db3fd8aad0c304f",
@@ -225,6 +295,41 @@
       "file": "approved/links.modify.place_link_as_inverse_of_reference_instance.json",
       "sha256": "b0565fa5fa80b90be89278a0ee0f3fca438a3ea9e6876979f5bf54d34858b1e2",
       "sizeBytes": 5128,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.modify.set_all_link_types_attachment",
+      "file": "approved/links.modify.set_all_link_types_attachment.json",
+      "sha256": "7ad81c52cc0cdba58ba4aa1bc1b361655b3139eda2bc48581dd04407b4025d99",
+      "sizeBytes": 2077,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.all_links_nearest_site",
+      "file": "approved/links.read.all_links_nearest_site.json",
+      "sha256": "1e085113152ca70c4dc7c8a31a707955e75fee0d1a20abad12a1f7b0673dfd6a",
+      "sizeBytes": 2506,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.find_link_instances_by_parameter_values",
+      "file": "approved/links.read.find_link_instances_by_parameter_values.json",
+      "sha256": "433783e77ccb1964798168f2cec13017c9b60bec3fe7f5c152db19bf710f64e0",
+      "sizeBytes": 2576,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.link_instance_placement_snapshot",
+      "file": "approved/links.read.link_instance_placement_snapshot.json",
+      "sha256": "0a81da5fff1f4da9fd12e2af3781e9b11329063eea116bc8da40b18f1e338807",
+      "sizeBytes": 3178,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.link_instance_position_check",
+      "file": "approved/links.read.link_instance_position_check.json",
+      "sha256": "bf3bb27f51c4d92c790f712c33a68129316500ed51fa58eeb1265d0ae08aa676",
+      "sizeBytes": 2106,
       "version": "1.0.1"
     },
     {
@@ -242,10 +347,45 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "links.read.links_shared_status_all",
+      "file": "approved/links.read.links_shared_status_all.json",
+      "sha256": "a3d0dd2434ee1ecc4fc16e38b69ab1272d2d670cc695991d0f21435f2bd331d9",
+      "sizeBytes": 2486,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.loaded_links_shared_check",
+      "file": "approved/links.read.loaded_links_shared_check.json",
+      "sha256": "2d57b7ea9ba6f9ca84ff9fcbd6494b55be671e4e9392ee3395c319c3ecd5e1dd",
+      "sizeBytes": 2791,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.not_shared_links",
+      "file": "approved/links.read.not_shared_links.json",
+      "sha256": "d4d1b5884fb0eae5d7402514f0870d97e7df4f2d4637e57e40e4c4807f88b661",
+      "sizeBytes": 1695,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "links.read.unloaded_link_instances",
+      "file": "approved/links.read.unloaded_link_instances.json",
+      "sha256": "44182faf3059fc314c4215ee59e0d391dca8623f32cdacf5390c8703b0489b52",
+      "sizeBytes": 1740,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "openings.create.doors_windows_from_table",
       "file": "approved/openings.create.doors_windows_from_table.json",
       "sha256": "33c7077c77780af9634212f96fe6439688e738deb87d2c906111957ffe3081ab",
       "sizeBytes": 9201,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "openings.execute.copy_floor_opening_to_slab",
+      "file": "approved/openings.execute.copy_floor_opening_to_slab.json",
+      "sha256": "0602b7a9e55d317f132619ce1d374af8fbe312bbdcfb149756c2f25c2136ca5e",
+      "sizeBytes": 3521,
       "version": "1.0.1"
     },
     {
@@ -333,6 +473,20 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "project.modify.sync_with_central",
+      "file": "approved/project.modify.sync_with_central.json",
+      "sha256": "8ba2ed5d2176715ba3cf5d8f0a85d82986dfe0dc9f1a87be1d6b5d477f489c9c",
+      "sizeBytes": 2267,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "project.read.all_levels_review_inventory",
+      "file": "approved/project.read.all_levels_review_inventory.json",
+      "sha256": "cc78faa05f8a0d65dffad588ca7c984c366ab42baf8a761b68ace6a92bc1385a",
+      "sizeBytes": 3371,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "project.read.category_counts_by_level",
       "file": "approved/project.read.category_counts_by_level.json",
       "sha256": "8ac3eb62ac449349206602a4f3fc26a594388d69437d7fb7d3e4c6b2dbc0c08b",
@@ -375,6 +529,13 @@
       "version": "1.0.0"
     },
     {
+      "commandId": "project.read.gis_attachment_status",
+      "file": "approved/project.read.gis_attachment_status.json",
+      "sha256": "32a2a863daa29fcc49de953d427fc71421fe56bd54588a340022060e6f53304c",
+      "sizeBytes": 2243,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "project.read.host_coordinates_and_link_placements",
       "file": "approved/project.read.host_coordinates_and_link_placements.json",
       "sha256": "db21b5c52160540e7e9751f752dd8f8347dd7414b3d832e7bcfe970d7fed61c8",
@@ -408,6 +569,20 @@
       "sha256": "d4d6ac443b6c00533ea4cac3fecd1e97f8225550f15c1b8197ee2cce13eba1e1",
       "sizeBytes": 3629,
       "version": "1.0.0"
+    },
+    {
+      "commandId": "project.read.open_docs_modified",
+      "file": "approved/project.read.open_docs_modified.json",
+      "sha256": "0190fa3656320987ab353a68a6c871503571e95f394187a5429a1898601323a2",
+      "sizeBytes": 1682,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "project.read.selection_stairs_imports",
+      "file": "approved/project.read.selection_stairs_imports.json",
+      "sha256": "922aa83f12e53dee45bd5254ef85bf6c1b2ed41b98cfed74c6856763be51d641",
+      "sizeBytes": 3331,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.shared_points_to_internal_check",
@@ -459,6 +634,13 @@
       "version": "1.0.0"
     },
     {
+      "commandId": "rooms.create.named_rooms_at_points",
+      "file": "approved/rooms.create.named_rooms_at_points.json",
+      "sha256": "dc6a8545c0e19e11338a05b95df7269610534722cbb1db83a622df8aa702caca",
+      "sizeBytes": 3157,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "rooms.create.rooms_and_balustrades_from_table",
       "file": "approved/rooms.create.rooms_and_balustrades_from_table.json",
       "sha256": "90cff22d1c905122d5959abe156ecc3d5ad4e7b6ded33c1d4c9aa5e5267aa756",
@@ -470,6 +652,13 @@
       "file": "approved/rooms.execute.place_rooms_and_separators.json",
       "sha256": "011e04e451ef6f6d779a21ac3fc3c2b33b95efac05982047aa8082031debb3df",
       "sizeBytes": 4136,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "rooms.modify.rename_room_by_id",
+      "file": "approved/rooms.modify.rename_room_by_id.json",
+      "sha256": "3441107e615bf0aee52fe5ff589882d6873a998630cfcb0db0f78ef9662499b8",
+      "sizeBytes": 2015,
       "version": "1.0.1"
     },
     {
@@ -501,6 +690,13 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "selection.view.select_view_lines_plus_ids",
+      "file": "approved/selection.view.select_view_lines_plus_ids.json",
+      "sha256": "9273350fe418d5d8becbb9de7eca375329deeb16d28c045064182238b5c19baa",
+      "sizeBytes": 2198,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "site.read.plot_floors_vs_target_coordinates",
       "file": "approved/site.read.plot_floors_vs_target_coordinates.json",
       "sha256": "bc1d21c9d51993712d3ab9844f5c66e0d42a2913bf8387d07fa232f8dd9172d2",
@@ -529,10 +725,38 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "stairs.modify.fit_top_run_to_levels_for_ids",
+      "file": "approved/stairs.modify.fit_top_run_to_levels_for_ids.json",
+      "sha256": "54999b65e8cc74e959af3901da06c7cefac74e485d9c17246d860fd5d34111a3",
+      "sizeBytes": 7786,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "stairs.modify.relayout_runs_by_desired_risers",
+      "file": "approved/stairs.modify.relayout_runs_by_desired_risers.json",
+      "sha256": "ece1a8dc05e77f01560a544fc5c04baa390ecd20849a43d652b6ba4fc60ac94a",
+      "sizeBytes": 3254,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "stairs.modify.set_stair_type_min_tread",
       "file": "approved/stairs.modify.set_stair_type_min_tread.json",
       "sha256": "28de3813bcac667578c1fcc5e6d022cf60c1e5198c0fe043173b373d041a9422",
       "sizeBytes": 2265,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "stairs.modify.top_run_no_end_riser",
+      "file": "approved/stairs.modify.top_run_no_end_riser.json",
+      "sha256": "eeb1590b71203fa5a2c54880dd21e1d46cbd203e866322912e6e623f381825dc",
+      "sizeBytes": 3275,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "stairs.read.dump_stairs_runs_landings",
+      "file": "approved/stairs.read.dump_stairs_runs_landings.json",
+      "sha256": "e813d183cad53e97d410d80b215ae79d97228344f76fcda26f163ae38e049ef4",
+      "sizeBytes": 3551,
       "version": "1.0.1"
     },
     {
@@ -557,11 +781,32 @@
       "version": "1.0.0"
     },
     {
+      "commandId": "topo.read.selected_lines_and_texts",
+      "file": "approved/topo.read.selected_lines_and_texts.json",
+      "sha256": "9f47e1b02411568b74ba576cf6bef4a31c079c1c6014674673fb5ebfee0bf2e3",
+      "sizeBytes": 3165,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "types.read.wall_floor_stair_grid_types_v2",
       "file": "approved/types.read.wall_floor_stair_grid_types_v2.json",
       "sha256": "0b70861da56f0af99cc039753297183b8c0f2fa58a39ff6142b76fc42a057a1e",
       "sizeBytes": 3272,
       "version": "1.0.0"
+    },
+    {
+      "commandId": "views.modify.template_model_category_line_weight",
+      "file": "approved/views.modify.template_model_category_line_weight.json",
+      "sha256": "d90276132aa1b9e2b69cee8a51b06886c36b7d7ab10e05e11cb6ad51bd66cae3",
+      "sizeBytes": 3076,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "views.read.find_view_template_filters",
+      "file": "approved/views.read.find_view_template_filters.json",
+      "sha256": "38de30dbe2a2d9a8ebffea1b58e64808d73a7b57188c1e31d8b6c462743cc230",
+      "sizeBytes": 2602,
+      "version": "1.0.1"
     },
     {
       "commandId": "views.read.list_views_titleblocks",
@@ -578,11 +823,25 @@
       "version": "1.0.1"
     },
     {
+      "commandId": "walls.modify.zero_base_offset_keep_top",
+      "file": "approved/walls.modify.zero_base_offset_keep_top.json",
+      "sha256": "964d8c2ab287a7b714fdf415a42f998926e146d2dc701352b444e027b12d497c",
+      "sizeBytes": 2780,
+      "version": "1.0.1"
+    },
+    {
       "commandId": "walls.read.dryrun_ifc_walls_in_box",
       "file": "approved/walls.read.dryrun_ifc_walls_in_box.json",
-      "sha256": "05b0dfb40f6b461c5a00179f757221015eafa0f2fbd224dac4d9ef2b8c1e6f30",
-      "sizeBytes": 11659,
-      "version": "1.0.0"
+      "sha256": "a31c83ab592de9df0ec7ef8cc4f98832a3093b49283ff4945c572ccba3dcc5d6",
+      "sizeBytes": 9980,
+      "version": "1.0.1"
+    },
+    {
+      "commandId": "walls.read.verify_wall_id_map_and_warnings",
+      "file": "approved/walls.read.verify_wall_id_map_and_warnings.json",
+      "sha256": "d0e8c178aeb4c14eb65f29eefbea05cf31bcc5bba78331ce4f68a1afe09a766a",
+      "sizeBytes": 2766,
+      "version": "1.0.1"
     },
     {
       "commandId": "walls.read.wall_inserts_by_ids",

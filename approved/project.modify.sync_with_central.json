@@ -1,0 +1,59 @@
+{
+  "definition": {
+    "commandId": "project.modify.sync_with_central",
+    "name": "Synchronize With Central",
+    "description": "Synchronizes the workshared model with central, relinquishing everything and saving the local copy before and after, with an optional comment.",
+    "aiDescription": "Synchronizes the workshared model with central, relinquishing everything and saving the local copy before and after, with an optional comment.",
+    "examples": [
+      "synchronize with central"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [
+      {
+        "name": "comment",
+        "type": "String",
+        "description": "Comment for the synchronization.",
+        "required": false,
+        "default": "Shared sites, GIS, links Attachment"
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:project.modify.sync_with_central",
+    "lastModifiedUtc": "2026-12-05T01:52:53.9036969Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "if (!doc.IsWorkshared) throw new Exception(\"not workshared\");\nvar swc = new SynchronizeWithCentralOptions();\nswc.SetRelinquishOptions(new RelinquishOptions(true));\nswc.Comment = Tama.Args.Get(args, \"comment\", \"\");\nswc.SaveLocalBefore = true; swc.SaveLocalAfter = true;\ndoc.SynchronizeWithCentral(new TransactWithCentralOptions(), swc);\nreturn new { doc = doc.Title, synced = true, modifiedAfter = doc.IsModified };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.439Z"
+}

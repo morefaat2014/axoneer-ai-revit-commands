@@ -1,0 +1,64 @@
+{
+  "definition": {
+    "commandId": "rooms.modify.rename_room_by_id",
+    "name": "Rename Room By Id",
+    "description": "Renames a room by its element id.",
+    "aiDescription": "Renames a room by its element id.",
+    "examples": [
+      "rename this room"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "name",
+        "type": "String",
+        "description": "New room name.",
+        "required": true
+      },
+      {
+        "name": "roomId",
+        "type": "Integer",
+        "description": "Element id of the room.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:rooms.modify.rename_room_by_id",
+    "lastModifiedUtc": "2026-11-28T23:52:14.8956041Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "var r = doc.GetElement(new ElementId(Tama.Args.Get(args, \"roomId\", 0))) as SpatialElement;\nif (r == null) throw new Exception(\"roomId is not a room.\");\nstring before = r.Name;\nr.get_Parameter(BuiltInParameter.ROOM_NAME).Set(Tama.Args.Get(args, \"name\", \"\"));\nreturn new { before, after = r.Name, areaM2 = Math.Round(r.Area*0.092903,1) };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.446Z"
+}

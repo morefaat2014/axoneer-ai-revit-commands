@@ -2,10 +2,10 @@
   "definition": {
     "commandId": "doors.read.dryrun_ifc_doors_in_box",
     "name": "Dry Run IFC Doors In Box",
-    "description": "Saved automatically from a script that ran successfully.",
-    "aiDescription": "Script kept automatically after it ran successfully. Review its metadata before relying on it.",
+    "description": "Dry run for copying the doors of an IFC link on one level inside a plan box (mm): finds each door's host among the walls copied with the prefix, its swing and hinge side, and its size from the type name; lists the door types needed and the skipped doors. Changes nothing.",
+    "aiDescription": "Dry run for copying the doors of an IFC link on one level inside a plan box (mm): finds each door's host among the walls copied with the prefix, its swing and hinge side, and its size from the type name; lists the door types needed and the skipped doors. Changes nothing.",
     "examples": [
-      "run the saved script doors.read.dryrun_ifc_doors_in_box"
+      "dry run copying the IFC doors on this level inside this box"
     ],
     "discipline": "ALL",
     "category": "Generated",
@@ -13,63 +13,55 @@
     "type": "Atomic",
     "execution": "Read",
     "linkAware": false,
-    "inputs": [],
-    "optionalInputs": [
+    "inputs": [
       {
         "name": "linkId",
         "type": "Integer",
-        "description": "Script argument 'linkId'. Example: 517136.",
-        "required": false,
-        "default": 517136
+        "description": "Element id of the IFC link instance.",
+        "required": true
       },
       {
         "name": "levelId",
         "type": "Integer",
-        "description": "Script argument 'levelId'. Example: 346643.",
-        "required": false,
-        "default": 346643
-      },
+        "description": "Element id of the host level.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [
       {
         "name": "xmin",
         "type": "Number",
-        "description": "Script argument 'xmin'. Example: 40700.",
+        "description": "Box limit in mm.",
         "required": false,
         "default": -10000000
       },
       {
         "name": "xmax",
         "type": "Number",
-        "description": "Script argument 'xmax'. Example: 80700.",
+        "description": "Box limit in mm.",
         "required": false,
         "default": 10000000
       },
       {
         "name": "ymin",
         "type": "Number",
-        "description": "Script argument 'ymin'. Example: 7373.",
+        "description": "Box limit in mm.",
         "required": false,
         "default": -10000000
       },
       {
         "name": "ymax",
         "type": "Number",
-        "description": "Script argument 'ymax'. Example: 17900.",
+        "description": "Box limit in mm.",
         "required": false,
         "default": 10000000
       },
       {
         "name": "prefix",
         "type": "String",
-        "description": "Script argument 'prefix'. Example: \"IFC-RES2-\".",
+        "description": "Start of the Comments of walls and doors already copied, followed by the IFC GUID.",
         "required": false,
-        "default": "IFC-RES2-"
-      },
-      {
-        "name": "dryRun",
-        "type": "Boolean",
-        "description": "Script argument 'dryRun'. Example: true.",
-        "required": false,
-        "default": true
+        "default": "IFC-"
       }
     ],
     "output": {
@@ -93,8 +85,8 @@
     "minRevitVersion": 2021,
     "maxRevitVersion": 0,
     "status": "Approved",
-    "version": "1.0.0",
-    "author": "mrafaatFK2S3",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
     "source": "AiGenerated",
     "codeReference": "user-library:doors.read.dryrun_ifc_doors_in_box",
     "lastModifiedUtc": "2026-12-05T00:37:51.0041596Z",
@@ -102,7 +94,7 @@
   },
   "mode": "Query",
   "transactionMode": "auto",
-  "code": "int linkId=(int)Tama.Args.Get(args,\"linkId\",517136L);\nint levelId=(int)Tama.Args.Get(args,\"levelId\",346643L);\ndouble x0=Tama.Args.Get(args,\"xmin\",-1e7)/304.8, x1=Tama.Args.Get(args,\"xmax\",1e7)/304.8;\ndouble y0=Tama.Args.Get(args,\"ymin\",-1e7)/304.8, y1=Tama.Args.Get(args,\"ymax\",1e7)/304.8;\nstring prefix=Tama.Args.Get(args,\"prefix\",\"IFC-RES2-\");\nbool dry=Tama.Args.Get(args,\"dryRun\",true);\nvar li=(RevitLinkInstance)doc.GetElement(new ElementId(linkId)); var ld=li.GetLinkDocument(); var T=li.GetTotalTransform();\nvar lvl=(Level)doc.GetElement(new ElementId(levelId));\nvar levels=new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>().OrderBy(l=>l.Elevation).ToList();\nFunc<double,Level> lvOf=z=>{Level b=null; foreach(var l in levels) if(l.Elevation<=z+300/304.8) b=l; return b;};\nvar tag2guid=new Dictionary<string,string>();\nforeach(var e in new FilteredElementCollector(ld).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType()){ var g=e.LookupParameter(\"IfcGUID\")?.AsString(); var tg=e.LookupParameter(\"IfcTag\")?.AsString(); if(string.IsNullOrEmpty(tg)){int k=e.Name.LastIndexOf('-'); if(k>0) tg=e.Name.Substring(k+1);} if(g!=null&&tg!=null) tag2guid[tg]=g; }\nvar g2wall=new Dictionary<string,Wall>(); var lvWalls=new List<Wall>();\nforeach(Wall w in new FilteredElementCollector(doc).OfClass(typeof(Wall))){ var c=w.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString(); if(c!=null&&c.StartsWith(prefix)){ g2wall[c.Substring(prefix.Length)]=w; if(w.LevelId.IntegerValue==levelId) lvWalls.Add(w);} }\nvar doneD=new HashSet<string>();\nforeach(var fi in new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).OfCategory(BuiltInCategory.OST_Doors)){ var c=fi.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString(); if(c!=null&&c.StartsWith(prefix)) doneD.Add(c.Substring(prefix.Length)); }\nvar handles=new List<XYZ>(); var doors=new List<Element>(); var skipped=new List<object>();\nforeach(var e in new FilteredElementCollector(ld).OfCategory(BuiltInCategory.OST_Doors).WhereElementIsNotElementType()){\n var bb=e.get_BoundingBox(null); if(bb==null) continue; var lv=lvOf(bb.Min.Z); if(lv==null||lv.Id.IntegerValue!=levelId) continue;\n if(e.Name.ToUpper().Contains(\"HANDLE\")){ handles.Add(T.OfPoint((bb.Min+bb.Max)/2)); continue; }\n var cc=T.OfPoint((bb.Min+bb.Max)/2); if(cc.Y<y0||cc.Y>y1||cc.X<x0||cc.X>x1) continue;\n doors.Add(e);}\nvar items=new List<Dictionary<string,object>>(); int swingUnk=0, hingeUnk=0, hostFallback=0;\nforeach(var e in doors){\n var bb=e.get_BoundingBox(null);\n string guid=e.LookupParameter(\"IfcGUID\")?.AsString()??(\"EID\"+e.Id.IntegerValue);\n if(doneD.Contains(guid)){ skipped.Add(new{id=e.Id.IntegerValue,why=\"already copied\"}); continue;}\n if((bb.Max.Z-bb.Min.Z)*304.8<1500){ skipped.Add(new{id=e.Id.IntegerValue,n=e.Name,why=\"not a door (height<1500)\"}); continue;}\n GeometryInstance gi=null; var sols=new List<Solid>();\n foreach(var o in e.get_Geometry(new Options())){ if(o is GeometryInstance g1){ gi=g1; foreach(var o2 in g1.GetInstanceGeometry()) if(o2 is Solid s2&&s2.Volume>1e-6) sols.Add(s2);} else if(o is Solid s&&s.Volume>1e-6) sols.Add(s);}\n if(sols.Count==0||gi==null){ skipped.Add(new{id=e.Id.IntegerValue,why=\"no solids / no instance transform\"}); continue;}\n var bx=T.OfVector(gi.Transform.BasisX); var a=new XYZ(bx.X,bx.Y,0).Normalize();\n var pts=new List<XYZ>(); foreach(var s in sols) foreach(Edge ed in s.Edges) foreach(var p in ed.Tessellate()) pts.Add(T.OfPoint(p));\n var n=new XYZ(-a.Y,a.X,0);\n double amin=pts.Min(p=>p.DotProduct(a)),amax=pts.Max(p=>p.DotProduct(a)),nmin=pts.Min(p=>p.DotProduct(n)),nmax=pts.Max(p=>p.DotProduct(n)); double zmin=pts.Min(p=>p.Z);\n double am=(amin+amax)/2, nm=(nmin+nmax)/2; var c=a*am+n*nm; c=new XYZ(c.X,c.Y,0);\n var leaf=sols.OrderByDescending(s=>s.Volume).First(); double off=T.OfPoint(leaf.ComputeCentroid()).DotProduct(n)-nm;\n int sw= off>10/304.8?1: off<-10/304.8?-1:0; if(sw==0) swingUnk++;\n var hs=handles.Where(h=>{double ha=h.DotProduct(a), hn=h.DotProduct(n); return ha>=amin-0.1&&ha<=amax+0.1&&hn>=nmin-1&&hn<=nmax+1&&h.Z>zmin&&h.Z<zmin+5;}).ToList();\n int hg=0; if(hs.Count>0){ double hoff=hs.Average(h=>h.DotProduct(a))-am; if(hoff>50/304.8) hg=-1; else if(hoff<-50/304.8) hg=1; }\n if(hg==0) hingeUnk++;\n string nmS=e.Name; int k=nmS.LastIndexOf('-'); string tn=k>0?nmS.Substring(0,k):nmS; double w=0,h=0; bool parsed=false;\n foreach(var tok in tn.Split(new[]{' ','-','_'},StringSplitOptions.RemoveEmptyEntries)){ var t2=tok.ToUpper(); int x=t2.IndexOf('X'); if(x>0&&x<t2.Length-1){ double ww,hh; if(double.TryParse(t2.Substring(0,x),out ww)&&double.TryParse(t2.Substring(x+1),out hh)&&ww>=500&&ww<=4000&&hh>=1500&&hh<=4000){w=ww;h=hh;parsed=true;} } }\n if(!parsed){ w=Math.Round((amax-amin)*304.8-100); h=Math.Round((pts.Max(p=>p.Z)-zmin)*304.8); }\n string U=tn.ToUpper(); bool dbl= w>=1500||U.Contains(\"DOUBLE\")||U.Contains(\"DBL\"); bool sliding=U.Contains(\"SLIDING\");\n Wall host=null; string hostVia=\"ifc host\";\n var hp=e.LookupParameter(\"IfcContainedInHost\")?.AsString(); if(hp!=null){ int kk=hp.LastIndexOf(':'); string tg=kk>=0?hp.Substring(kk+1):hp; string hg2; Wall hw; if(tag2guid.TryGetValue(tg,out hg2)&&g2wall.TryGetValue(hg2,out hw)&&hw.LevelId.IntegerValue==levelId) host=hw; }\n if(host!=null){ var ln0=((LocationCurve)host.Location).Curve; var pr=ln0.Project(new XYZ(c.X,c.Y,ln0.GetEndPoint(0).Z)); if(pr==null||pr.Distance>host.Width/2+30/304.8) host=null; }\n if(host==null){ hostVia=\"nearest\"; hostFallback++; double bd=1e9;\n   foreach(var wl in lvWalls){ var lc=((LocationCurve)wl.Location).Curve as Line; if(lc==null) continue; if(Math.Abs(lc.Direction.DotProduct(a))<0.99) continue; var pr=lc.Project(new XYZ(c.X,c.Y,lc.GetEndPoint(0).Z)); if(pr==null) continue; if(pr.Distance<=wl.Width/2+20/304.8 && pr.Distance<bd && wl.Width>40/304.8){bd=pr.Distance;host=wl;} } }\n if(host==null){ skipped.Add(new{id=e.Id.IntegerValue,guid,n=tn,why=\"no host wall found\"}); continue;}\n var hl=((LocationCurve)host.Location).Curve; var pp=hl.Project(new XYZ(c.X,c.Y,hl.GetEndPoint(0).Z)).XYZPoint;\n items.Add(new Dictionary<string,object>{{\"guid\",guid},{\"src\",tn},{\"w\",w},{\"h\",h},{\"parsed\",parsed},{\"dbl\",dbl},{\"sliding\",sliding},{\"host\",host},{\"hostVia\",hostVia},{\"pt\",new XYZ(pp.X,pp.Y,lvl.Elevation)},{\"sill\",zmin-lvl.Elevation},{\"swing\",n*sw},{\"sw\",sw},{\"hinge\",a*hg},{\"hg\",hg}});\n}\nvar typeKeys=items.GroupBy(i=>((bool)i[\"dbl\"]?\"DBL \":\"SGL \")+i[\"w\"]+\" x \"+i[\"h\"]+\"mm\").ToDictionary(g=>g.Key,g=>g.Count());\nif(dry) return new{level=lvl.Name, doorsInBox=doors.Count, placeable=items.Count, typeKeys, swingUnk, hingeUnk, hostFallback, sliding=items.Count(i=>(bool)i[\"sliding\"]), notParsed=items.Where(i=>!(bool)i[\"parsed\"]).Select(i=>i[\"src\"]), skipped};\nvar syms=new FilteredElementCollector(doc).OfClass(typeof(FamilySymbol)).OfCategory(BuiltInCategory.OST_Doors).Cast<FamilySymbol>().ToList();\nvar baseS=syms.First(s=>s.Id.IntegerValue==49480); var baseD=syms.First(s=>s.Id.IntegerValue==466581);\nvar smap=new Dictionary<string,FamilySymbol>(); var typesCreated=new List<string>();\nforeach(var it in items){ bool d=(bool)it[\"dbl\"]; string nmT=it[\"w\"]+\" x \"+it[\"h\"]+\"mm\"; string key=(d?\"D|\":\"S|\")+nmT; if(smap.ContainsKey(key)) continue;\n var fam=d?baseD.FamilyName:baseS.FamilyName; var s=syms.FirstOrDefault(x=>x.FamilyName==fam&&x.Name==nmT);\n if(s==null){ s=(FamilySymbol)(d?baseD:baseS).Duplicate(nmT); s.get_Parameter(BuiltInParameter.DOOR_WIDTH).Set((double)it[\"w\"]/304.8); s.get_Parameter(BuiltInParameter.DOOR_HEIGHT).Set((double)it[\"h\"]/304.8); typesCreated.Add(fam+\" : \"+nmT); syms.Add(s);}\n if(!s.IsActive) s.Activate(); smap[key]=s; }\ndoc.Regenerate();\nint flF=0, flH=0;\nvar batch=Tama.Batch.ForEach(doc, items, it=>{\n bool d=(bool)it[\"dbl\"]; var s=smap[(d?\"D|\":\"S|\")+it[\"w\"]+\" x \"+it[\"h\"]+\"mm\"];\n var fi=doc.Create.NewFamilyInstance((XYZ)it[\"pt\"], s, (Wall)it[\"host\"], lvl, Autodesk.Revit.DB.Structure.StructuralType.NonStructural);\n var sp=fi.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM); if(sp!=null&&!sp.IsReadOnly) sp.Set((double)it[\"sill\"]);\n fi.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).Set(prefix+(string)it[\"guid\"]);\n doc.Regenerate();\n if((int)it[\"sw\"]!=0 && fi.FacingOrientation.DotProduct((XYZ)it[\"swing\"])<0){ fi.flipFacing(); doc.Regenerate(); flF++; }\n if(!d && (int)it[\"hg\"]!=0 && fi.HandOrientation.DotProduct((XYZ)it[\"hinge\"])<0){ fi.flipHand(); doc.Regenerate(); flH++; }\n return fi.Id; }, new Tama.BatchOptions{Name=\"IFC doors box \"+lvl.Name});\nreturn new{level=lvl.Name, doorsInBox=doors.Count, placed=batch.Succeeded, failed=batch.Failed, typesCreated, typeKeys, swingUnk, hingeUnk, hostFallback, flF, flH, sliding=items.Count(i=>(bool)i[\"sliding\"]), skipped};",
+  "code": "int linkId=(int)Tama.Args.Get(args,\"linkId\",0L);\nint levelId=(int)Tama.Args.Get(args,\"levelId\",0L);\ndouble x0=Tama.Args.Get(args,\"xmin\",-1e7)/304.8, x1=Tama.Args.Get(args,\"xmax\",1e7)/304.8;\ndouble y0=Tama.Args.Get(args,\"ymin\",-1e7)/304.8, y1=Tama.Args.Get(args,\"ymax\",1e7)/304.8;\nstring prefix=Tama.Args.Get(args,\"prefix\",\"IFC-\");\nvar li=doc.GetElement(new ElementId(linkId)) as RevitLinkInstance; if(li==null||li.GetLinkDocument()==null) throw new Exception(\"linkId is not a loaded link instance.\"); var ld=li.GetLinkDocument(); var T=li.GetTotalTransform();\nvar lvl=(Level)doc.GetElement(new ElementId(levelId));\nvar levels=new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>().OrderBy(l=>l.Elevation).ToList();\nFunc<double,Level> lvOf=z=>{Level b=null; foreach(var l in levels) if(l.Elevation<=z+300/304.8) b=l; return b;};\nvar tag2guid=new Dictionary<string,string>();\nforeach(var e in new FilteredElementCollector(ld).OfCategory(BuiltInCategory.OST_Walls).WhereElementIsNotElementType()){ var g=e.LookupParameter(\"IfcGUID\")?.AsString(); var tg=e.LookupParameter(\"IfcTag\")?.AsString(); if(string.IsNullOrEmpty(tg)){int k=e.Name.LastIndexOf('-'); if(k>0) tg=e.Name.Substring(k+1);} if(g!=null&&tg!=null) tag2guid[tg]=g; }\nvar g2wall=new Dictionary<string,Wall>(); var lvWalls=new List<Wall>();\nforeach(Wall w in new FilteredElementCollector(doc).OfClass(typeof(Wall))){ var c=w.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString(); if(c!=null&&c.StartsWith(prefix)){ g2wall[c.Substring(prefix.Length)]=w; if(w.LevelId.IntegerValue==levelId) lvWalls.Add(w);} }\nvar doneD=new HashSet<string>();\nforeach(var fi in new FilteredElementCollector(doc).OfClass(typeof(FamilyInstance)).OfCategory(BuiltInCategory.OST_Doors)){ var c=fi.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.AsString(); if(c!=null&&c.StartsWith(prefix)) doneD.Add(c.Substring(prefix.Length)); }\nvar handles=new List<XYZ>(); var doors=new List<Element>(); var skipped=new List<object>();\nforeach(var e in new FilteredElementCollector(ld).OfCategory(BuiltInCategory.OST_Doors).WhereElementIsNotElementType()){\n var bb=e.get_BoundingBox(null); if(bb==null) continue; var lv=lvOf(bb.Min.Z); if(lv==null||lv.Id.IntegerValue!=levelId) continue;\n if(e.Name.ToUpper().Contains(\"HANDLE\")){ handles.Add(T.OfPoint((bb.Min+bb.Max)/2)); continue; }\n var cc=T.OfPoint((bb.Min+bb.Max)/2); if(cc.Y<y0||cc.Y>y1||cc.X<x0||cc.X>x1) continue;\n doors.Add(e);}\nvar items=new List<Dictionary<string,object>>(); int swingUnk=0, hingeUnk=0, hostFallback=0;\nforeach(var e in doors){\n var bb=e.get_BoundingBox(null);\n string guid=e.LookupParameter(\"IfcGUID\")?.AsString()??(\"EID\"+e.Id.IntegerValue);\n if(doneD.Contains(guid)){ skipped.Add(new{id=e.Id.IntegerValue,why=\"already copied\"}); continue;}\n if((bb.Max.Z-bb.Min.Z)*304.8<1500){ skipped.Add(new{id=e.Id.IntegerValue,n=e.Name,why=\"not a door (height<1500)\"}); continue;}\n GeometryInstance gi=null; var sols=new List<Solid>();\n foreach(var o in e.get_Geometry(new Options())){ if(o is GeometryInstance g1){ gi=g1; foreach(var o2 in g1.GetInstanceGeometry()) if(o2 is Solid s2&&s2.Volume>1e-6) sols.Add(s2);} else if(o is Solid s&&s.Volume>1e-6) sols.Add(s);}\n if(sols.Count==0||gi==null){ skipped.Add(new{id=e.Id.IntegerValue,why=\"no solids / no instance transform\"}); continue;}\n var bx=T.OfVector(gi.Transform.BasisX); var a=new XYZ(bx.X,bx.Y,0).Normalize();\n var pts=new List<XYZ>(); foreach(var s in sols) foreach(Edge ed in s.Edges) foreach(var p in ed.Tessellate()) pts.Add(T.OfPoint(p));\n var n=new XYZ(-a.Y,a.X,0);\n double amin=pts.Min(p=>p.DotProduct(a)),amax=pts.Max(p=>p.DotProduct(a)),nmin=pts.Min(p=>p.DotProduct(n)),nmax=pts.Max(p=>p.DotProduct(n)); double zmin=pts.Min(p=>p.Z);\n double am=(amin+amax)/2, nm=(nmin+nmax)/2; var c=a*am+n*nm; c=new XYZ(c.X,c.Y,0);\n var leaf=sols.OrderByDescending(s=>s.Volume).First(); double off=T.OfPoint(leaf.ComputeCentroid()).DotProduct(n)-nm;\n int sw= off>10/304.8?1: off<-10/304.8?-1:0; if(sw==0) swingUnk++;\n var hs=handles.Where(h=>{double ha=h.DotProduct(a), hn=h.DotProduct(n); return ha>=amin-0.1&&ha<=amax+0.1&&hn>=nmin-1&&hn<=nmax+1&&h.Z>zmin&&h.Z<zmin+5;}).ToList();\n int hg=0; if(hs.Count>0){ double hoff=hs.Average(h=>h.DotProduct(a))-am; if(hoff>50/304.8) hg=-1; else if(hoff<-50/304.8) hg=1; }\n if(hg==0) hingeUnk++;\n string nmS=e.Name; int k=nmS.LastIndexOf('-'); string tn=k>0?nmS.Substring(0,k):nmS; double w=0,h=0; bool parsed=false;\n foreach(var tok in tn.Split(new[]{' ','-','_'},StringSplitOptions.RemoveEmptyEntries)){ var t2=tok.ToUpper(); int x=t2.IndexOf('X'); if(x>0&&x<t2.Length-1){ double ww,hh; if(double.TryParse(t2.Substring(0,x),out ww)&&double.TryParse(t2.Substring(x+1),out hh)&&ww>=500&&ww<=4000&&hh>=1500&&hh<=4000){w=ww;h=hh;parsed=true;} } }\n if(!parsed){ w=Math.Round((amax-amin)*304.8-100); h=Math.Round((pts.Max(p=>p.Z)-zmin)*304.8); }\n string U=tn.ToUpper(); bool dbl= w>=1500||U.Contains(\"DOUBLE\")||U.Contains(\"DBL\"); bool sliding=U.Contains(\"SLIDING\");\n Wall host=null; string hostVia=\"ifc host\";\n var hp=e.LookupParameter(\"IfcContainedInHost\")?.AsString(); if(hp!=null){ int kk=hp.LastIndexOf(':'); string tg=kk>=0?hp.Substring(kk+1):hp; string hg2; Wall hw; if(tag2guid.TryGetValue(tg,out hg2)&&g2wall.TryGetValue(hg2,out hw)&&hw.LevelId.IntegerValue==levelId) host=hw; }\n if(host!=null){ var ln0=((LocationCurve)host.Location).Curve; var pr=ln0.Project(new XYZ(c.X,c.Y,ln0.GetEndPoint(0).Z)); if(pr==null||pr.Distance>host.Width/2+30/304.8) host=null; }\n if(host==null){ hostVia=\"nearest\"; hostFallback++; double bd=1e9;\n   foreach(var wl in lvWalls){ var lc=((LocationCurve)wl.Location).Curve as Line; if(lc==null) continue; if(Math.Abs(lc.Direction.DotProduct(a))<0.99) continue; var pr=lc.Project(new XYZ(c.X,c.Y,lc.GetEndPoint(0).Z)); if(pr==null) continue; if(pr.Distance<=wl.Width/2+20/304.8 && pr.Distance<bd && wl.Width>40/304.8){bd=pr.Distance;host=wl;} } }\n if(host==null){ skipped.Add(new{id=e.Id.IntegerValue,guid,n=tn,why=\"no host wall found\"}); continue;}\n var hl=((LocationCurve)host.Location).Curve; var pp=hl.Project(new XYZ(c.X,c.Y,hl.GetEndPoint(0).Z)).XYZPoint;\n items.Add(new Dictionary<string,object>{{\"guid\",guid},{\"src\",tn},{\"w\",w},{\"h\",h},{\"parsed\",parsed},{\"dbl\",dbl},{\"sliding\",sliding},{\"host\",host},{\"hostVia\",hostVia},{\"pt\",new XYZ(pp.X,pp.Y,lvl.Elevation)},{\"sill\",zmin-lvl.Elevation},{\"swing\",n*sw},{\"sw\",sw},{\"hinge\",a*hg},{\"hg\",hg}});\n}\nvar typeKeys=items.GroupBy(i=>((bool)i[\"dbl\"]?\"DBL \":\"SGL \")+i[\"w\"]+\" x \"+i[\"h\"]+\"mm\").ToDictionary(g=>g.Key,g=>g.Count());\nreturn new{level=lvl.Name, doorsInBox=doors.Count, placeable=items.Count, typeKeys, swingUnk, hingeUnk, hostFallback, sliding=items.Count(i=>(bool)i[\"sliding\"]), notParsed=items.Where(i=>!(bool)i[\"parsed\"]).Select(i=>i[\"src\"]), skipped};\n",
   "approvedBy": "Axoneer review",
-  "approvedUtc": "2026-12-06T15:18:57.170Z"
+  "approvedUtc": "2026-12-06T16:16:04.470Z"
 }

@@ -1,0 +1,66 @@
+{
+  "definition": {
+    "commandId": "views.modify.template_model_category_line_weight",
+    "name": "Set Model Category Line Weight in View Template",
+    "description": "Sets the projection and cut line weight of every model category in a view template.",
+    "aiDescription": "Sets the projection and cut line weight of every model category in a view template.",
+    "examples": [
+      "set all model categories to line weight 1 in this view template"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "templateName",
+        "type": "String",
+        "description": "View template name.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [
+      {
+        "name": "lineWeight",
+        "type": "Integer",
+        "description": "Line weight number (1-16).",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:views.modify.template_model_category_line_weight",
+    "lastModifiedUtc": "2026-11-30T13:57:43.7274238Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "string name = Tama.Args.Get(args, \"templateName\", \"\");\nint weight = Tama.Args.Get(args, \"lineWeight\", 1);\nvar tpl = new FilteredElementCollector(doc).OfClass(typeof(View)).Cast<View>()\n  .First(v => v.IsTemplate && v.Name == name);\nvar vgModel = new ElementId(BuiltInParameter.VIS_GRAPHICS_MODEL);\nbool controlsModelVG = !tpl.GetNonControlledTemplateParameterIds().Contains(vgModel);\nint done = 0; var skipped = new List<string>();\nforeach (Category c in doc.Settings.Categories)\n{\n    if (c.CategoryType != CategoryType.Model) continue;\n    if (!tpl.IsCategoryOverridable(c.Id)) { skipped.Add(c.Name); continue; }\n    var ogs = tpl.GetCategoryOverrides(c.Id);\n    ogs.SetProjectionLineWeight(weight);\n    ogs.SetCutLineWeight(weight);\n    tpl.SetCategoryOverrides(c.Id, ogs);\n    done++;\n}\nint viewsUsing = new FilteredElementCollector(doc).OfClass(typeof(View)).Cast<View>()\n  .Count(v => !v.IsTemplate && v.ViewTemplateId == tpl.Id);\nreturn new { template = name, lineWeight = weight, categoriesOverridden = done, skippedCount = skipped.Count, templateControlsModelVG = controlsModelVG, viewsUsingTemplate = viewsUsing };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.418Z"
+}

@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "links.read.loaded_links_shared_check",
+    "name": "Loaded Links Shared Check",
+    "description": "For loaded links, checks how far (mm) each instance is from the shared site named in its instance name; counts those exactly on it and reports the worst distance.",
+    "aiDescription": "For loaded links, checks how far (mm) each instance is from the shared site named in its instance name; counts those exactly on it and reports the worst distance.",
+    "examples": [
+      "check that the loaded links sit on their shared sites"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.read.loaded_links_shared_check",
+    "lastModifiedUtc": "2026-12-03T13:19:29.1918564Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var host = doc.ActiveProjectLocation.GetTotalTransform(); var rows = new List<string>(); int ok = 0; double worst = 0;\nforeach (var i in new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance)).Cast<RevitLinkInstance>()) {\n  var ld = i.GetLinkDocument(); if (ld == null) continue;\n  var loc = i.Name.Split(new[]{\" : \"}, StringSplitOptions.None).Last().Replace(\"location \", \"\");\n  var s = ld.ProjectLocations.Cast<ProjectLocation>().FirstOrDefault(x => x.Name == loc); string mmS = \"-\";\n  if (s != null) { var target = host.Multiply(s.GetTotalTransform().Inverse); var now = i.GetTotalTransform();\n    double mm = new[] { XYZ.Zero, new XYZ(100,0,0), new XYZ(0,100,30) }.Max(p => target.OfPoint(p).DistanceTo(now.OfPoint(p))) * 304.8; if (mm > worst) worst = mm; if (mm < 0.0005) ok++; mmS = mm.ToString(\"F3\"); }\n  rows.Add(i.Name + \" | \" + mmS + \" mm\"); }\nreturn new { activeLoc = doc.ActiveProjectLocation.Name, sharedAt0 = ok, worstMm = Math.Round(worst, 3), rows = rows.OrderBy(r => r.Split(new[]{\"location \"}, StringSplitOptions.None).Last()).ToList() };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.375Z"
+}

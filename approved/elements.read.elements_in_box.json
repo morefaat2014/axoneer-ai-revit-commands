@@ -1,0 +1,88 @@
+{
+  "definition": {
+    "commandId": "elements.read.elements_in_box",
+    "name": "Elements In Box",
+    "description": "Lists model elements whose bounding box touches a box given in metres (internal coordinates), with category, type, level and their own box.",
+    "aiDescription": "Lists model elements whose bounding box touches a box given in metres (internal coordinates), with category, type, level and their own box.",
+    "examples": [
+      "list the elements inside this box"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "xmin",
+        "type": "Number",
+        "description": "Box minimum X in metres.",
+        "required": true
+      },
+      {
+        "name": "ymin",
+        "type": "Number",
+        "description": "Box minimum Y in metres.",
+        "required": true
+      },
+      {
+        "name": "zmin",
+        "type": "Number",
+        "description": "Box minimum Z in metres.",
+        "required": true
+      },
+      {
+        "name": "xmax",
+        "type": "Number",
+        "description": "Box maximum X in metres.",
+        "required": true
+      },
+      {
+        "name": "ymax",
+        "type": "Number",
+        "description": "Box maximum Y in metres.",
+        "required": true
+      },
+      {
+        "name": "zmax",
+        "type": "Number",
+        "description": "Box maximum Z in metres.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:elements.read.elements_in_box",
+    "lastModifiedUtc": "2026-11-28T23:35:44.7286306Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "double f=1/0.3048;\nvar ol = new Outline(new XYZ(Tama.Args.Get(args,\"xmin\",0.0)*f,Tama.Args.Get(args,\"ymin\",0.0)*f,Tama.Args.Get(args,\"zmin\",0.0)*f), new XYZ(Tama.Args.Get(args,\"xmax\",0.0)*f,Tama.Args.Get(args,\"ymax\",0.0)*f,Tama.Args.Get(args,\"zmax\",0.0)*f));\nvar bbf = new BoundingBoxIntersectsFilter(ol);\nvar els = new FilteredElementCollector(doc).WhereElementIsNotElementType().WherePasses(bbf).ToElements();\nvar list = new List<object>();\nforeach (var e in els) {\n  if (e.Category==null) continue;\n  var cat=e.Category.Name;\n  if (cat==\"Grids\"||cat==\"Levels\"||cat.Contains(\"Lines\")||cat==\"Cameras\"||cat==\"Views\") continue;\n  var bb=e.get_BoundingBox(null); if(bb==null) continue;\n  string lvl=\"\"; try{ var l=doc.GetElement(e.LevelId) as Level; if(l!=null) lvl=l.Name;}catch{}\n  string tn=\"\"; try{ var t=doc.GetElement(e.GetTypeId()); if(t!=null) tn=(t is ElementType? ((ElementType)t).FamilyName+\":\":\"\")+t.Name;}catch{}\n  list.Add(new{id=e.Id.IntegerValue,cat,tn,lvl,x0=Math.Round(bb.Min.X*0.3048,2),y0=Math.Round(bb.Min.Y*0.3048,2),z0=Math.Round(bb.Min.Z*0.3048,2),x1=Math.Round(bb.Max.X*0.3048,2),y1=Math.Round(bb.Max.Y*0.3048,2),z1=Math.Round(bb.Max.Z*0.3048,2)});\n}\nreturn list;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.399Z"
+}

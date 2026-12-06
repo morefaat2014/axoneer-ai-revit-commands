@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "floors.read.floors_by_level_and_openings",
+    "name": "Floors By Level And Openings",
+    "description": "Lists floors grouped by level and type (count, area in m2, thickness, offsets, structural flag, sample ids) and every opening with its host, levels and box in metres.",
+    "aiDescription": "Lists floors grouped by level and type (count, area in m2, thickness, offsets, structural flag, sample ids) and every opening with its host, levels and box in metres.",
+    "examples": [
+      "list the floors by level and their openings"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:floors.read.floors_by_level_and_openings",
+    "lastModifiedUtc": "2026-11-28T23:30:09.6024824Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var levels = new FilteredElementCollector(doc).OfClass(typeof(Level)).Cast<Level>().ToDictionary(l => l.Id.IntegerValue, l => l.Name + \"@\" + Math.Round(l.Elevation*0.3048,3));\nvar floors = new FilteredElementCollector(doc).OfClass(typeof(Floor)).Cast<Floor>().ToList();\nvar byLevel = floors.GroupBy(f => levels.ContainsKey(f.LevelId.IntegerValue) ? levels[f.LevelId.IntegerValue] : \"none\")\n  .Select(g => new {\n    level = g.Key, count = g.Count(),\n    types = g.GroupBy(f => f.FloorType.Name).Select(t => new { type = t.Key, n = t.Count(), area = Math.Round(t.Sum(f => f.get_Parameter(BuiltInParameter.HOST_AREA_COMPUTED).AsDouble())*0.092903,1),\n      thk = Math.Round(t.First().FloorType.GetCompoundStructure() != null ? t.First().FloorType.GetCompoundStructure().GetWidth()*304.8 : -1,0),\n      offsets = t.Select(f => Math.Round(f.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).AsDouble()*304.8,0)).Distinct().ToList(),\n      structural = t.Select(f=>f.get_Parameter(BuiltInParameter.FLOOR_PARAM_IS_STRUCTURAL).AsInteger()).Distinct().ToList(),\n      ids = t.Select(f=>f.Id.IntegerValue).Take(12).ToList() }).ToList()\n  }).ToList();\nvar openings = new FilteredElementCollector(doc).OfClass(typeof(Opening)).Cast<Opening>().Select(o => new {\n  id = o.Id.IntegerValue, cat = o.Category != null ? o.Category.Name : \"\", host = o.Host != null ? o.Host.Id.IntegerValue : -1,\n  hostLevel = o.Host != null && levels.ContainsKey(o.Host.LevelId.IntegerValue) ? levels[o.Host.LevelId.IntegerValue] : \"\",\n  baseL = o.get_Parameter(BuiltInParameter.WALL_BASE_CONSTRAINT) != null && o.get_Parameter(BuiltInParameter.WALL_BASE_CONSTRAINT).AsElementId().IntegerValue>0 ? levels[o.get_Parameter(BuiltInParameter.WALL_BASE_CONSTRAINT).AsElementId().IntegerValue] : \"\",\n  topL = o.get_Parameter(BuiltInParameter.WALL_HEIGHT_TYPE) != null && o.get_Parameter(BuiltInParameter.WALL_HEIGHT_TYPE).AsElementId().IntegerValue>0 ? levels[o.get_Parameter(BuiltInParameter.WALL_HEIGHT_TYPE).AsElementId().IntegerValue] : \"\",\n  bbox = o.get_BoundingBox(null) == null ? null : new [] { Math.Round(o.get_BoundingBox(null).Min.X*0.3048,2), Math.Round(o.get_BoundingBox(null).Min.Y*0.3048,2), Math.Round(o.get_BoundingBox(null).Max.X*0.3048,2), Math.Round(o.get_BoundingBox(null).Max.Y*0.3048,2), Math.Round(o.get_BoundingBox(null).Min.Z*0.3048,2), Math.Round(o.get_BoundingBox(null).Max.Z*0.3048,2) }\n}).ToList();\nreturn new { levels = levels.Values, byLevel, openingCount = openings.Count, openings };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.366Z"
+}

@@ -1,0 +1,64 @@
+{
+  "definition": {
+    "commandId": "elements.read.level_elements_inside_polygon",
+    "name": "Level Elements Inside Polygon",
+    "description": "Lists elements on a level whose location point (or curve midpoint, or floor box centre) is inside a polygon of [x, y] points in metres.",
+    "aiDescription": "Lists elements on a level whose location point (or curve midpoint, or floor box centre) is inside a polygon of [x, y] points in metres.",
+    "examples": [
+      "list the elements on this level inside this outline"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "poly",
+        "type": "Any",
+        "description": "Polygon as a list of [x, y] in metres.",
+        "required": true
+      },
+      {
+        "name": "levelId",
+        "type": "Integer",
+        "description": "Element id of the level.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:elements.read.level_elements_inside_polygon",
+    "lastModifiedUtc": "2026-11-24T15:03:54.5510522Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var poly = ((object[])args[\"poly\"]).Select(o => { var a = (object[])o; return new XYZ(Convert.ToDouble(a[0]), Convert.ToDouble(a[1]), 0); }).ToList();\nFunc<XYZ,bool> inside = p => { bool c = false; double x = p.X*0.3048, y = p.Y*0.3048; for (int i = 0, j = poly.Count-1; i < poly.Count; j = i++) { if (((poly[i].Y > y) != (poly[j].Y > y)) && (x < (poly[j].X-poly[i].X)*(y-poly[i].Y)/(poly[j].Y-poly[i].Y)+poly[i].X)) c = !c; } return c; };\nvar lvl = new ElementId(Tama.Args.Get(args, \"levelId\", 0));\nvar hits = new List<object>();\nforeach (var e in new FilteredElementCollector(doc).WhereElementIsNotElementType().Where(e => e.LevelId == lvl || (e is Wall w && w.LevelId == lvl))) {\n  XYZ p = null;\n  if (e.Location is LocationCurve lc) p = lc.Curve.Evaluate(0.5, true);\n  else if (e.Location is LocationPoint lp) p = lp.Point;\n  else if (e is Floor) { var bb = e.get_BoundingBox(null); p = (bb.Min+bb.Max)/2; }\n  if (p != null && inside(p)) hits.Add(new { id = e.Id.IntegerValue, cat = e.Category?.Name, name = e.Name, x = Math.Round(p.X*0.3048,2), y = Math.Round(p.Y*0.3048,2), roomName = (e as SpatialElement)?.Name });\n}\nreturn hits;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.402Z"
+}

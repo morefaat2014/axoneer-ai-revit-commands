@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "columns.read.list_structural_columns",
+    "name": "List Structural Columns",
+    "description": "Lists structural columns with position (mm), rotation, type, base and top level ids and offsets, material, Comments and workset.",
+    "aiDescription": "Lists structural columns with position (mm), rotation, type, base and top level ids and offsets, material, Comments and workset.",
+    "examples": [
+      "list the structural columns"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:columns.read.list_structural_columns",
+    "lastModifiedUtc": "2026-11-28T17:26:09.6945661Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var res=new List<object>();\nforeach (var e in new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_StructuralColumns).WhereElementIsNotElementType()) {\n var fi=e as FamilyInstance; if(fi==null) continue;\n var lp=fi.Location as LocationPoint; if(lp==null) continue;\n var t=doc.GetElement(fi.GetTypeId()) as FamilySymbol;\n Func<BuiltInParameter,string> lv=bp=>{var p=e.get_Parameter(bp); return p==null?\"\":p.AsElementId().IntegerValue.ToString();};\n var cm=e.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS);\n res.Add(new{id=e.Id.IntegerValue,x=Math.Round(lp.Point.X*304.8,1),y=Math.Round(lp.Point.Y*304.8,1),rot=Math.Round(lp.Rotation*180/Math.PI,2),type=t.Name,fam=t.FamilyName,tid=t.Id.IntegerValue,cm=cm==null?\"\":cm.AsString(),bl=lv(BuiltInParameter.FAMILY_BASE_LEVEL_PARAM),tl=lv(BuiltInParameter.FAMILY_TOP_LEVEL_PARAM),bo=Math.Round(e.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM).AsDouble()*304.8,1),to=Math.Round(e.get_Parameter(BuiltInParameter.FAMILY_TOP_LEVEL_OFFSET_PARAM).AsDouble()*304.8,1),mat=(e.get_Parameter(BuiltInParameter.STRUCTURAL_MATERIAL_PARAM)!=null? e.get_Parameter(BuiltInParameter.STRUCTURAL_MATERIAL_PARAM).AsValueString():\"\"),ws=e.WorksetId.IntegerValue});\n}\nreturn res;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.343Z"
+}

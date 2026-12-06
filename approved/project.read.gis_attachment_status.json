@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "project.read.gis_attachment_status",
+    "name": "GIS And Attachment Status",
+    "description": "Reports the GIS coordinate system, latitude, longitude and time zone of the model, the attachment type of each link type, and links not placed at a shared site.",
+    "aiDescription": "Reports the GIS coordinate system, latitude, longitude and time zone of the model, the attachment type of each link type, and links not placed at a shared site.",
+    "examples": [
+      "show the GIS and link attachment status"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:project.read.gis_attachment_status",
+    "lastModifiedUtc": "2026-12-05T01:51:20.1890703Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var s = doc.SiteLocation;\nvar types = new FilteredElementCollector(doc).OfClass(typeof(RevitLinkType)).Cast<RevitLinkType>().Select(t => t.Name + \" | \" + t.AttachmentType).ToList();\nvar notShared = new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance)).Cast<RevitLinkInstance>().Where(i => i.Name.Contains(\"<Not Shared>\")).Select(i => i.Name).ToList();\nreturn new { doc = doc.Title, gis = s.GeoCoordinateSystemId, lat = s.Latitude * 180 / Math.PI, lon = s.Longitude * 180 / Math.PI, tz = s.TimeZone, types, notShared, modified = doc.IsModified };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.378Z"
+}

@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "links.read.link_instance_position_check",
+    "name": "Link Instance Position Check",
+    "description": "Reports the placement (origin, X direction) of a link instance by id, the current selection and the active site.",
+    "aiDescription": "Reports the placement (origin, X direction) of a link instance by id, the current selection and the active site.",
+    "examples": [
+      "check the position of this link instance"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "id",
+        "type": "Integer",
+        "description": "Element id of the link instance.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2024,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.read.link_instance_position_check",
+    "lastModifiedUtc": "2026-12-03T11:48:52.5660566Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var i = (RevitLinkInstance)doc.GetElement(new ElementId(Tama.Args.Get(args, \"id\", 0L)));\nvar t = i.GetTotalTransform();\nreturn new { selected = uidoc.Selection.GetElementIds().Select(x => x.Value).ToList(), name = i.Name, ox = t.Origin.X, oy = t.Origin.Y, oz = t.Origin.Z, bxx = t.BasisX.X, bxy = t.BasisX.Y, activeLoc = doc.ActiveProjectLocation.Name };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.423Z"
+}

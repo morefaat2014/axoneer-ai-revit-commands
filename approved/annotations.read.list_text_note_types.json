@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "annotations.read.list_text_note_types",
+    "name": "List Text Note Types",
+    "description": "Lists the text note types with their id, name and text size in mm.",
+    "aiDescription": "Lists the text note types with their id, name and text size in mm.",
+    "examples": [
+      "list the text note types"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:annotations.read.list_text_note_types",
+    "lastModifiedUtc": "2026-11-26T12:33:32.139571Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "return new FilteredElementCollector(doc).OfClass(typeof(TextNoteType)).Cast<TextNoteType>().Select(t => new { id = t.Id.IntegerValue, name = t.Name, size = Math.Round(t.get_Parameter(BuiltInParameter.TEXT_SIZE).AsDouble()*304.8,2) }).OrderBy(t => t.name).ToList();",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.338Z"
+}

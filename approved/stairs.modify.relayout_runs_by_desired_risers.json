@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "stairs.modify.relayout_runs_by_desired_risers",
+    "name": "Stairs Relayout Runs By Desired Risers",
+    "description": "Re-applies the desired riser count of given stairs in stair edit mode so Revit lays the runs out over the full height again; keeps the change only when the runs then reach the stair top.",
+    "aiDescription": "Re-applies the desired riser count of given stairs in stair edit mode so Revit lays the runs out over the full height again; keeps the change only when the runs then reach the stair top.",
+    "examples": [
+      "re-lay the runs of these stairs over their full height"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "ids",
+        "type": "IntegerArray",
+        "description": "Element ids of the stairs.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:stairs.modify.relayout_runs_by_desired_risers",
+    "lastModifiedUtc": "2026-11-28T01:25:32.8166356Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "double F=304.8; var log=new List<string>(); var ids=((object[])args[\"ids\"]).Select(o=>Convert.ToInt32(o)).ToList();\nforeach(var sid in ids){ var st=(Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(new ElementId(sid)); string c=st.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).AsString();\nvar scope=new StairsEditScope(doc,\"riser relayout \"+c); scope.Start(st.Id); bool good=false;\ntry{ using(var t=new Transaction(doc,\"relayout\")){ t.Start(); int n=st.DesiredRisersNumber; st.DesiredRisersNumber=n+1; doc.Regenerate(); st.DesiredRisersNumber=n; doc.Regenerate();\n  var runs=st.GetStairsRuns().Select(id=>(Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).ToList(); good=Math.Abs((runs.Max(r=>r.TopElevation)-st.Height)*F)<1; log.Add(c+\" runs=\"+string.Join(\"/\",runs.Select(r=>Math.Round(r.BaseElevation*F)+\"-\"+Math.Round(r.TopElevation*F)+\":\"+r.ActualRisersNumber)));\n  t.Commit(); }\n if(good) scope.Commit(new Tama.Failures.SwallowWarnings()); else scope.Cancel();\n}catch(Exception e){ log.Add(c+\" FAIL \"+e.Message.Split('\\n')[0]); if(scope.IsActive) scope.Cancel(); }\nvar s2=(Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(st.Id); log.Add(c+\" final ris=\"+s2.ActualRisersNumber+\" h=\"+Math.Round(s2.ActualRiserHeight*F,1)+\" kept=\"+good); }\nreturn log;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.463Z"
+}

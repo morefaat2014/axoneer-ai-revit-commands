@@ -1,0 +1,59 @@
+{
+  "definition": {
+    "commandId": "links.modify.override_link_line_weight_active_view",
+    "name": "Override Link Line Weight in Active View",
+    "description": "Overrides the projection and cut line weight of every link instance in the active view.",
+    "aiDescription": "Overrides the projection and cut line weight of every link instance in the active view.",
+    "examples": [
+      "override all link lines to line weight 1 in this view"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [
+      {
+        "name": "lineWeight",
+        "type": "Integer",
+        "description": "Line weight number (1-16).",
+        "required": false,
+        "default": 1
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.modify.override_link_line_weight_active_view",
+    "lastModifiedUtc": "2026-11-30T13:53:59.7361396Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "int weight = Tama.Args.Get(args, \"lineWeight\", 1);\nView view = doc.ActiveView;\nvar links = new FilteredElementCollector(doc, view.Id)\n    .OfClass(typeof(RevitLinkInstance))\n    .ToElements();\nint done = 0;\nforeach (var li in links)\n{\n    var ogs = view.GetElementOverrides(li.Id);\n    ogs.SetProjectionLineWeight(weight);\n    ogs.SetCutLineWeight(weight);\n    view.SetElementOverrides(li.Id, ogs);\n    done++;\n}\nreturn new { view = view.Name, lineWeight = weight, linkInstancesOverridden = done };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.432Z"
+}

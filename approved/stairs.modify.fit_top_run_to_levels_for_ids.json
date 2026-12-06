@@ -1,0 +1,66 @@
+{
+  "definition": {
+    "commandId": "stairs.modify.fit_top_run_to_levels_for_ids",
+    "name": "Fit Stair Top Run To Levels (by ids)",
+    "description": "Rebuilds the top run of given stairs so each stair reaches its top level exactly, with risers no higher than maxRiserMm and no riser at the end; the landing is recreated.",
+    "aiDescription": "Rebuilds the top run of given stairs so each stair reaches its top level exactly, with risers no higher than maxRiserMm and no riser at the end; the landing is recreated.",
+    "examples": [
+      "make these stairs reach their top level exactly"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "ids",
+        "type": "IntegerArray",
+        "description": "Element ids of the stairs.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [
+      {
+        "name": "maxRiserMm",
+        "type": "Number",
+        "description": "Highest riser allowed in mm.",
+        "required": false,
+        "default": 180
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:stairs.modify.fit_top_run_to_levels_for_ids",
+    "lastModifiedUtc": "2026-11-28T01:24:18.6412583Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "double maxRiser = Tama.Args.Get(args, \"maxRiserMm\", 180.0);\nvar only=new HashSet<int>(((object[])args[\"ids\"]).Select(o=>Convert.ToInt32(o)));\nvar all = new FilteredElementCollector(doc).OfClass(typeof(Autodesk.Revit.DB.Architecture.Stairs)).Cast<Autodesk.Revit.DB.Architecture.Stairs>().Where(s=>only.Contains(s.Id.IntegerValue)).OrderBy(s => s.Id.IntegerValue).ToList();\nvar todo = new List<int>(); var info = new Dictionary<int, int[]>();\nFunc<Autodesk.Revit.DB.Architecture.Stairs, double> heightOf = st => {\n  var bl = (Level)doc.GetElement(st.get_Parameter(BuiltInParameter.STAIRS_BASE_LEVEL_PARAM).AsElementId());\n  var tl = (Level)doc.GetElement(st.get_Parameter(BuiltInParameter.STAIRS_TOP_LEVEL_PARAM).AsElementId());\n  return (tl.Elevation + st.get_Parameter(BuiltInParameter.STAIRS_TOP_OFFSET).AsDouble()) - (bl.Elevation + st.get_Parameter(BuiltInParameter.STAIRS_BASE_OFFSET).AsDouble()); };\nforeach (var st in all) {\n  double H = heightOf(st); int N = (int)Math.Ceiling(H * 304.8 / maxRiser - 1e-6);\n  var runs = st.GetStairsRuns().Select(id => (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).OrderBy(r => r.BaseElevation).ToList();\n  int r2 = N - (runs.Count == 2 ? runs[0].ActualRisersNumber : 0);\n  var top = runs.Last();\n  if (top.ActualRisersNumber != r2 || Math.Abs(top.TopElevation - H) > 0.001) { todo.Add(st.Id.IntegerValue); info[st.Id.IntegerValue] = new[] { N, r2 }; }\n}\nTama.Batch.ForEach(doc, todo, sid => {\n  var st = (Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(new ElementId(sid));\n  double H = heightOf(st); int r2 = info[sid][1];\n  var runs0 = st.GetStairsRuns().Select(id => (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).OrderBy(r => r.BaseElevation).ToList();\n  var old = runs0.Last(); var bottom = runs0.Count > 1 ? runs0.First() : null;\n  var pc = old.GetStairsPath().Cast<Curve>().ToList();\n  double tread = old.LookupParameter(\"Actual Tread Depth\").AsDouble();\n  double width = old.ActualRunWidth, baseE = old.BaseElevation;\n  var oldType = old.GetTypeId(); bool beg = old.BeginsWithRiser;\n  ElementId landType = null, landId = null;\n  if (bottom != null) { landId = st.GetStairsLandings().FirstOrDefault(); if (landId != null) landType = doc.GetElement(landId).GetTypeId(); }\n  var scope = new StairsEditScope(doc, \"Fit stair to levels\");\n  scope.Start(st.Id);\n  try {\n    using (var t = new Transaction(doc, \"rebuild top run\")) {\n      t.Start();\n      Autodesk.Revit.DB.Architecture.StairsRun nr;\n      if (pc[0] is Line) {\n        var ln = (Line)pc[0]; XYZ d = (ln.GetEndPoint(1) - ln.GetEndPoint(0)).Normalize();\n        double z = ln.GetEndPoint(0).Z + baseE;\n        var a = ln.GetEndPoint(0); var e = a + d * (r2 * tread);\n        nr = Autodesk.Revit.DB.Architecture.StairsRun.CreateStraightRun(doc, st.Id, Line.CreateBound(new XYZ(a.X, a.Y, z), new XYZ(e.X, e.Y, z)), Autodesk.Revit.DB.Architecture.StairsRunJustification.Center);\n      } else {\n        var arcs = pc.Select(c => (Arc)c).ToList(); var c0 = arcs[0];\n        double rad = c0.Radius; double startAng = Math.Atan2(c0.GetEndPoint(0).Y - c0.Center.Y, c0.GetEndPoint(0).X - c0.Center.X);\n        nr = Autodesk.Revit.DB.Architecture.StairsRun.CreateSpiralRun(doc, st.Id, c0.Center, rad, startAng, r2 * tread / rad, c0.Normal.Z < 0, Autodesk.Revit.DB.Architecture.StairsRunJustification.Center);\n      }\n      if (nr.GetTypeId() != oldType) nr.ChangeTypeId(oldType);\n      nr.ActualRunWidth = width; nr.BeginsWithRiser = beg; nr.EndsWithRiser = false;\n      if (Math.Abs(nr.TopElevation - H) > 0.001) nr.TopElevation = H;\n      if (Math.Abs(nr.BaseElevation - baseE) > 0.001 || Math.Abs(nr.TopElevation - H) > 0.001) throw new Exception(\"elevation mismatch \" + nr.BaseElevation * 304.8 + \"..\" + nr.TopElevation * 304.8);\n      if (landId != null) doc.Delete(landId);\n      doc.Delete(old.Id);\n      if (bottom != null) {\n        var nlnd = Autodesk.Revit.DB.Architecture.StairsLanding.CreateAutomaticLanding(doc, bottom.Id, nr.Id);\n        foreach (var lid in nlnd) { var le = doc.GetElement(lid); if (landType != null && le.GetTypeId() != landType) le.ChangeTypeId(landType); }\n      }\n      t.Commit();\n    }\n    scope.Commit(new Tama.Failures.SwallowWarnings());\n  } catch (Exception) { try { scope.Cancel(); } catch (Exception) { } throw; }\n  var s2 = (Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(st.Id);\n  var nrun = s2.GetStairsRuns().Select(id => (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).OrderBy(r => r.BaseElevation).Last();\n  if (Math.Abs(nrun.TopElevation - H) > 0.001 || nrun.ActualRisersNumber != r2) throw new Exception(\"post-check failed \" + nrun.TopElevation * 304.8 + \" \" + nrun.ActualRisersNumber + \"/\" + nrun.ActualTreadsNumber);\n  return st.Id;\n}, new Tama.BatchOptions { Name = \"FitToLevels\", PerItem = Tama.BatchScope.Group });\nvar rep = new List<string>();\nforeach (var st in all) {\n  var s2 = (Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(st.Id);\n  var runs = s2.GetStairsRuns().Select(id => (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).OrderBy(r => r.BaseElevation).ToList();\n  double H = heightOf(s2);\n  rep.Add((Math.Abs(runs.Last().TopElevation - H) > 0.001 ? \"!! \" : \"\") + s2.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS).AsString()+\" ris=\" + s2.ActualRisersNumber + \" h=\" + Math.Round(s2.ActualRiserHeight * 304.8, 1) + \" top=\" + Math.Round(runs.Last().TopElevation * 304.8) + \" topRun \" + runs.Last().ActualRisersNumber + \"/\" + runs.Last().ActualTreadsNumber + (runs.Last().EndsWithRiser?\"R\":\"n\") + \" rails=\" + s2.GetAssociatedRailings().Count);\n}\nreturn rep;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.460Z"
+}

@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "links.read.all_links_nearest_site",
+    "name": "All Links Nearest Site",
+    "description": "For every link instance, finds the named site of the linked model nearest to where the link is placed, with the distance in mm; unloaded links are marked.",
+    "aiDescription": "For every link instance, finds the named site of the linked model nearest to where the link is placed, with the distance in mm; unloaded links are marked.",
+    "examples": [
+      "which site is each link placed at"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2024,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.read.all_links_nearest_site",
+    "lastModifiedUtc": "2026-12-03T13:06:46.2726086Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var host = doc.ActiveProjectLocation.GetTotalTransform(); var rows = new List<string>();\nforeach (var i in new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance)).Cast<RevitLinkInstance>()) {\n  var ld = i.GetLinkDocument(); string at = \"unloaded\";\n  if (ld != null) { var now = i.GetTotalTransform();\n    var best = ld.ProjectLocations.Cast<ProjectLocation>().Select(s => { var target = host.Multiply(s.GetTotalTransform().Inverse);\n      double mm = new[] { XYZ.Zero, new XYZ(100,0,0), new XYZ(0,100,30) }.Max(p => target.OfPoint(p).DistanceTo(now.OfPoint(p))) * 304.8; return new { s.Name, mm }; }).OrderBy(x => x.mm).First();\n    at = best.Name + \" \" + best.mm.ToString(\"F3\") + \"mm\"; }\n  rows.Add(i.Id.Value + \" | \" + i.Name + \" | on \" + at); }\nreturn new { count = rows.Count, rows = rows.OrderBy(r => r).ToList() };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.369Z"
+}

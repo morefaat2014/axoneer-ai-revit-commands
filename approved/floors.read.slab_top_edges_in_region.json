@@ -1,0 +1,76 @@
+{
+  "definition": {
+    "commandId": "floors.read.slab_top_edges_in_region",
+    "name": "Slab Top Edges In Region",
+    "description": "Lists the top-face edges of a floor (lines and arcs, in metres) that lie left of xmax and between ymin and ymax.",
+    "aiDescription": "Lists the top-face edges of a floor (lines and arcs, in metres) that lie left of xmax and between ymin and ymax.",
+    "examples": [
+      "list the top edges of this slab in this area"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "xmax",
+        "type": "Number",
+        "description": "Right limit in metres.",
+        "required": true
+      },
+      {
+        "name": "ymin",
+        "type": "Number",
+        "description": "Lower limit in metres.",
+        "required": true
+      },
+      {
+        "name": "ymax",
+        "type": "Number",
+        "description": "Upper limit in metres.",
+        "required": true
+      },
+      {
+        "name": "floorId",
+        "type": "Integer",
+        "description": "Element id of the floor.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:floors.read.slab_top_edges_in_region",
+    "lastModifiedUtc": "2026-11-28T23:35:21.0774475Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var f = doc.GetElement(new ElementId(Tama.Args.Get(args, \"floorId\", 0))) as Floor;\nif (f == null) throw new Exception(\"floorId is not a floor.\");\nvar opt = new Options(); opt.ComputeReferences=false;\nvar res = new List<object>();\ndouble xmax = Tama.Args.Get(args,\"xmax\",0.0)/0.3048, ymin=Tama.Args.Get(args,\"ymin\",0.0)/0.3048, ymax=Tama.Args.Get(args,\"ymax\",0.0)/0.3048;\nforeach (GeometryObject go in f.get_Geometry(opt)) {\n  var s = go as Solid; if (s==null) continue;\n  foreach (Face fc in s.Faces) {\n    var pf = fc as PlanarFace; if (pf==null || pf.FaceNormal.Z < 0.9) continue;\n    int li=0;\n    foreach (EdgeArray ea in pf.EdgeLoops) {\n      foreach (Edge e in ea) {\n        var c = e.AsCurve(); var a=c.GetEndPoint(0); var b=c.GetEndPoint(1);\n        bool inR = (a.X<xmax||b.X<xmax) && ((a.Y>ymin&&a.Y<ymax)||(b.Y>ymin&&b.Y<ymax));\n        if(!inR) continue;\n        object arc=null;\n        if (c is Arc) { var ar=(Arc)c; arc=new{cx=Math.Round(ar.Center.X*0.3048,3),cy=Math.Round(ar.Center.Y*0.3048,3),r=Math.Round(ar.Radius*0.3048,3)}; }\n        res.Add(new{loop=li, kind=c.GetType().Name, x0=Math.Round(a.X*0.3048,3),y0=Math.Round(a.Y*0.3048,3),x1=Math.Round(b.X*0.3048,3),y1=Math.Round(b.Y*0.3048,3),arc});\n      }\n      li++;\n    }\n  }\n}\nreturn res;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.406Z"
+}

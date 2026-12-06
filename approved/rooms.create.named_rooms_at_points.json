@@ -1,0 +1,64 @@
+{
+  "definition": {
+    "commandId": "rooms.create.named_rooms_at_points",
+    "name": "Create Named Rooms At Points",
+    "description": "Creates rooms with a Name at given plan points (metres) on a level, skipping spaces that already have a room and rooms with zero area.",
+    "aiDescription": "Creates rooms with a Name at given plan points (metres) on a level, skipping spaces that already have a room and rooms with zero area.",
+    "examples": [
+      "create these named rooms at these points"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "levelId",
+        "type": "Integer",
+        "description": "Element id of the level.",
+        "required": true
+      },
+      {
+        "name": "rooms",
+        "type": "Any",
+        "description": "List of [name, x, y], x and y in metres.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:rooms.create.named_rooms_at_points",
+    "lastModifiedUtc": "2026-11-28T23:49:17.9435071Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "double F = 1 / 0.3048;\nvar lvl = doc.GetElement(new ElementId(Tama.Args.Get(args, \"levelId\", 0))) as Level;\nif (lvl == null) throw new Exception(\"levelId is not a level.\");\ndouble z = lvl.ProjectElevation + 1.0 * F;\nvar items = ((object[])args[\"rooms\"]).Cast<object[]>().ToList();\nvar log = new List<object>();\nvar batch = Tama.Batch.ForEach(doc, items, it => {\n    string name = (string)it[0];\n    double x = Convert.ToDouble(it[1]), y = Convert.ToDouble(it[2]);\n    var ex = doc.GetRoomAtPoint(new XYZ(x * F, y * F, z));\n    if (ex != null) throw new Tama.SkipItem(name + \": space already has room \" + ex.Id.IntegerValue + \" '\" + ex.get_Parameter(BuiltInParameter.ROOM_NAME).AsString() + \"'\");\n    var r = doc.Create.NewRoom(lvl, new UV(x * F, y * F));\n    r.get_Parameter(BuiltInParameter.ROOM_NAME).Set(name);\n    doc.Regenerate();\n    if (r.Area <= 1e-6) throw new Tama.SkipItem(name + \": area 0 (not enclosed) - removed\");\n    log.Add(new { id = r.Id.IntegerValue, name, area = Math.Round(r.Area * 0.092903, 2) });\n    return r.Id;\n}, new Tama.BatchOptions { Name = \"Rooms at points\" });\nreturn new { rooms = log, batch = new { batch.Succeeded, batch.Skipped, batch.Failed } };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.448Z"
+}

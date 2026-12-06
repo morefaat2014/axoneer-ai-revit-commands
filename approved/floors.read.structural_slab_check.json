@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "floors.read.structural_slab_check",
+    "name": "Structural Slab Check",
+    "description": "Checks floors (type, level, offset, opening count, area), floor openings per host, rooms per level with zero-area count, the wall count, warnings with up to six element ids, and unsaved changes.",
+    "aiDescription": "Checks floors (type, level, offset, opening count, area), floor openings per host, rooms per level with zero-area count, the wall count, warnings with up to six element ids, and unsaved changes.",
+    "examples": [
+      "check the slabs, openings and warnings"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:floors.read.structural_slab_check",
+    "lastModifiedUtc": "2026-11-25T14:01:57.918099Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "double F=304.8;\nvar fl=new FilteredElementCollector(doc).OfClass(typeof(Floor)).Cast<Floor>().Select(f=>f.Id.IntegerValue+\" \"+f.Name+\" \"+doc.GetElement(f.LevelId).Name+\" off \"+Math.Round(f.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).AsDouble()*F)+\" openings \"+f.FindInserts(true,true,true,true).Count+\" area \"+Math.Round(f.get_Parameter(BuiltInParameter.HOST_AREA_COMPUTED).AsDouble()*.0929)).ToList();\nvar ops=new FilteredElementCollector(doc).OfClass(typeof(Opening)).Cast<Opening>().Where(x=>x.Host is Floor).GroupBy(x=>x.Host.Id.IntegerValue).Select(g=>g.Key+\": \"+g.Count()).ToList();\nvar rm=new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Rooms).WhereElementIsNotElementType().Cast<SpatialElement>().GroupBy(r=>r.Level.Name).Select(g=>g.Key+\": \"+g.Count()+\" zero \"+g.Count(r=>r.Area<=0)).ToList();\nvar wv=new FilteredElementCollector(doc).OfClass(typeof(Wall)).GetElementCount();\n\nreturn new{fl,ops,rm,wv,warn=doc.GetWarnings().GroupBy(w=>w.GetDescriptionText()).Select(g=>g.Count()+\" \"+g.Key+\" \"+string.Join(\",\",g.Take(6).SelectMany(x=>x.GetFailingElements()).Select(i=>i.IntegerValue))).ToList(),modified=doc.IsModified};",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.395Z"
+}

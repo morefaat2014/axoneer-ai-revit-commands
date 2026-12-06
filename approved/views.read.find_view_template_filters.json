@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "views.read.find_view_template_filters",
+    "name": "Find View Template and Its Filters",
+    "description": "Finds a view template by name and lists its filters and whether link instances can be filtered; when the name is not found, lists all view templates.",
+    "aiDescription": "Finds a view template by name and lists its filters and whether link instances can be filtered; when the name is not found, lists all view templates.",
+    "examples": [
+      "show the filters of this view template"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "templateName",
+        "type": "String",
+        "description": "View template name.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:views.read.find_view_template_filters",
+    "lastModifiedUtc": "2026-11-30T13:57:08.8963018Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "string name = Tama.Args.Get(args, \"templateName\", \"\");\nvar tpl = new FilteredElementCollector(doc).OfClass(typeof(View)).Cast<View>()\n  .Where(v => v.IsTemplate && v.Name == name).ToList();\nvar linkCat = new ElementId(BuiltInCategory.OST_RvtLinks);\nbool filterable = ParameterFilterUtilities.GetAllFilterableCategories().Contains(linkCat);\nvar existingFilters = tpl.Count == 1 ? tpl[0].GetFilters().Select(f => doc.GetElement(f).Name).ToList() : new List<string>();\nvar similar = new FilteredElementCollector(doc).OfClass(typeof(View)).Cast<View>()\n  .Where(v => v.IsTemplate && tpl.Count != 1).Select(v => v.Name).ToList();\nreturn new { found = tpl.Count, templateId = tpl.Select(t => t.Id.IntegerValue).ToList(), linksFilterable = filterable, existingFilters, similar };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.414Z"
+}

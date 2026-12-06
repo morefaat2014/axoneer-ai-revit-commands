@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "stairs.modify.top_run_no_end_riser",
+    "name": "Stairs: top run ends without riser",
+    "description": "Sets the top run of given stairs to end without a riser, then reports risers, treads and runs.",
+    "aiDescription": "Sets the top run of given stairs to end without a riser, then reports risers, treads and runs.",
+    "examples": [
+      "make the top run of these stairs end without a riser"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "ids",
+        "type": "IntegerArray",
+        "description": "Element ids of the stairs.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:stairs.modify.top_run_no_end_riser",
+    "lastModifiedUtc": "2026-11-27T23:20:03.5481693Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "var ids = ((object[])args[\"ids\"]).Select(o => Convert.ToInt32(o)).ToList();\nvar report = new List<object>();\nTama.Batch.ForEach(doc, ids, sid => {\n  var st = (Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(new ElementId(sid));\n  double b0 = st.get_Parameter(BuiltInParameter.STAIRS_BASE_LEVEL_PARAM) != null ? 0 : 0;\n  var runs0 = st.GetStairsRuns().Select(id => (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id)).ToList();\n  var topId = runs0.OrderByDescending(r => r.TopElevation).First().Id;\n  var scope = new StairsEditScope(doc, \"Top run ends without riser\");\n  scope.Start(st.Id);\n  using (var t = new Transaction(doc, \"set EndsWithRiser false\")) {\n    t.Start();\n    var run = (Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(topId);\n    run.EndsWithRiser = false;\n    t.Commit();\n  }\n  scope.Commit(new Tama.Failures.SwallowWarnings());\n  return st.Id;\n}, new Tama.BatchOptions { Name = \"StairsTop\", PerItem = Tama.BatchScope.Group });\nforeach (var sid in ids) {\n  var st = (Autodesk.Revit.DB.Architecture.Stairs)doc.GetElement(new ElementId(sid));\n  report.Add(new { sid, ris = st.ActualRisersNumber, tr = st.ActualTreadsNumber, h = st.ActualRiserHeight*304.8, runs = st.GetStairsRuns().Select(id => { var r=(Autodesk.Revit.DB.Architecture.StairsRun)doc.GetElement(id); return r.Id.IntegerValue+\":\"+r.ActualRisersNumber+\"/\"+r.ActualTreadsNumber+\" ewr\"+r.EndsWithRiser+\" \"+Math.Round(r.BaseElevation*304.8)+\"->\"+Math.Round(r.TopElevation*304.8); }).ToList() });\n}\nreturn report;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.457Z"
+}

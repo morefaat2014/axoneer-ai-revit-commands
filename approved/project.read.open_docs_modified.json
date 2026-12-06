@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "project.read.open_docs_modified",
+    "name": "Open Docs Modified State",
+    "description": "Lists the open models (not links) with whether each has unsaved changes and its file path.",
+    "aiDescription": "Lists the open models (not links) with whether each has unsaved changes and its file path.",
+    "examples": [
+      "which open models have unsaved changes"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:project.read.open_docs_modified",
+    "lastModifiedUtc": "2026-12-05T13:12:16.5748622Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "return app.Documents.Cast<Document>().Where(d => !d.IsLinked).Select(d => d.Title + \" | modified=\" + d.IsModified + \" | path=\" + d.PathName).ToList();",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.384Z"
+}

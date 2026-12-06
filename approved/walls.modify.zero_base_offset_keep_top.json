@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "walls.modify.zero_base_offset_keep_top",
+    "name": "Zero Wall Base Offset Keep Top",
+    "description": "For walls whose Comments start with a prefix, sets the base offset to 0 and keeps the top where it was (an unconnected height grows by the old offset).",
+    "aiDescription": "For walls whose Comments start with a prefix, sets the base offset to 0 and keeps the top where it was (an unconnected height grows by the old offset).",
+    "examples": [
+      "set the base offset of these walls to 0 and keep their tops"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "commentPrefix",
+        "type": "String",
+        "description": "Start of the Comments of the walls to change.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:walls.modify.zero_base_offset_keep_top",
+    "lastModifiedUtc": "2026-12-05T00:31:06.3261647Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "string prefix = Tama.Args.Get(args, \"commentPrefix\", \"\").Trim();\nif (prefix.Length == 0) throw new Exception(\"Give the Comments prefix (commentPrefix).\");\nFunc<Element,string> cm = e => { var p = e.LookupParameter(\"Comments\"); return p==null?\"\":(p.AsString()??\"\"); };\nint changed=0, skipped=0;\nforeach (Wall w in new FilteredElementCollector(doc).OfClass(typeof(Wall)).Cast<Wall>().Where(e=>cm(e).StartsWith(prefix)).ToList()) {\n  var bo = w.get_Parameter(BuiltInParameter.WALL_BASE_OFFSET);\n  var h = w.get_Parameter(BuiltInParameter.WALL_USER_HEIGHT_PARAM);\n  double off = bo.AsDouble();\n  if (Math.Abs(off) < 1e-6) { skipped++; continue; }\n  var top = w.get_Parameter(BuiltInParameter.WALL_HEIGHT_TYPE);\n  bool unconnected = top.AsElementId()==ElementId.InvalidElementId;\n  bo.Set(0.0);\n  if (unconnected) h.Set(h.AsDouble() + off);\n  changed++;\n}\nreturn new { changed, skipped };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.420Z"
+}

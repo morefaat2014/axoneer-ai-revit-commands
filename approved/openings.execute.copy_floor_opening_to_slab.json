@@ -1,0 +1,64 @@
+{
+  "definition": {
+    "commandId": "openings.execute.copy_floor_opening_to_slab",
+    "name": "Copy Floor Opening To Slab",
+    "description": "Copies the plan outline of an existing floor opening onto another floor (at that floor's level); skips when an opening already covers that footprint.",
+    "aiDescription": "Copies the plan outline of an existing floor opening onto another floor (at that floor's level); skips when an opening already covers that footprint.",
+    "examples": [
+      "copy this floor opening to that slab"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "hostId",
+        "type": "Integer",
+        "description": "Element id of the floor to cut.",
+        "required": true
+      },
+      {
+        "name": "sourceOpeningId",
+        "type": "Integer",
+        "description": "Element id of the opening to copy.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:openings.execute.copy_floor_opening_to_slab",
+    "lastModifiedUtc": "2026-11-28T23:34:29.1843307Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "int hostId = Tama.Args.Get(args, \"hostId\", 0);\nint srcId = Tama.Args.Get(args, \"sourceOpeningId\", 0);\nvar host = doc.GetElement(new ElementId(hostId)) as Floor;\nvar src = doc.GetElement(new ElementId(srcId)) as Opening;\nif (host == null || src == null) throw new Exception(\"host or source opening missing\");\nvar lvl = doc.GetElement(host.LevelId) as Level;\ndouble z = lvl.Elevation;\nvar srcBb = src.get_BoundingBox(null);\nvar dup = new FilteredElementCollector(doc).OfClass(typeof(Opening)).Cast<Opening>()\n  .Where(o => o.Host != null && o.Host.Id.IntegerValue == hostId)\n  .Where(o => { var b = o.get_BoundingBox(null); return b != null && b.Max.X > srcBb.Min.X + 0.5 && b.Min.X < srcBb.Max.X - 0.5 && b.Max.Y > srcBb.Min.Y + 0.5 && b.Min.Y < srcBb.Max.Y - 0.5; })\n  .Select(o => o.Id.IntegerValue).ToList();\nif (dup.Count > 0) return new { skipped = true, reason = \"opening already exists over this footprint\", dup };\nvar ca = new CurveArray();\nforeach (Curve c in src.BoundaryCurves) {\n  var a = c.GetEndPoint(0); var b = c.GetEndPoint(1);\n  ca.Append(Line.CreateBound(new XYZ(a.X, a.Y, z), new XYZ(b.X, b.Y, z)));\n}\nvar op = doc.Create.NewOpening(host, ca, true);\ndoc.Regenerate();\nvar bb = op.get_BoundingBox(null);\nreturn new { created = op.Id.IntegerValue, host = hostId, bb = new[]{ Math.Round(bb.Min.X,2), Math.Round(bb.Min.Y,2), Math.Round(bb.Max.X,2), Math.Round(bb.Max.Y,2) },\n  hostAreaM2 = Math.Round(host.get_Parameter(BuiltInParameter.HOST_AREA_COMPUTED).AsDouble()*0.092903,1) };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.444Z"
+}

@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "stairs.read.dump_stairs_runs_landings",
+    "name": "Dump Stairs Runs and Landings",
+    "description": "Lists every stair with its levels, height, riser and tread sizes, and each run (style, width, risers, path in mm) and landing (box in mm).",
+    "aiDescription": "Lists every stair with its levels, height, riser and tread sizes, and each run (style, width, risers, path in mm) and landing (box in mm).",
+    "examples": [
+      "list the stairs with their runs and landings"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:stairs.read.dump_stairs_runs_landings",
+    "lastModifiedUtc": "2026-11-26T14:24:08.9830834Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var res = new Dictionary<string,object>();\nres[\"title\"]=doc.Title;\nvar stairs = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Stairs).WhereElementIsNotElementType().OfType<Autodesk.Revit.DB.Architecture.Stairs>().ToList();\nvar sl = new List<object>();\nforeach (var s in stairs){\n  var c = s.LookupParameter(\"Comments\")?.AsString();\n  var runs = new List<object>();\n  foreach (var rid in s.GetStairsRuns()){\n    var r = doc.GetElement(rid) as Autodesk.Revit.DB.Architecture.StairsRun;\n    var path = r.GetStairsPath();\n    var pts = new List<string>();\n    foreach (var cv in path){ var a=cv.GetEndPoint(0); var b=cv.GetEndPoint(1); pts.Add(string.Format(\"{0}:({1:F0},{2:F0})-({3:F0},{4:F0})\", cv.GetType().Name, a.X*304.8,a.Y*304.8,b.X*304.8,b.Y*304.8)); }\n    runs.Add(new { id=rid.IntegerValue, style=r.StairsRunStyle.ToString(), width=r.ActualRunWidth*304.8, risers=r.ActualRisersNumber, treads=r.ActualTreadsNumber, justif=r.LocationLineJustification.ToString(), path=pts, baseEl=r.BaseElevation*304.8, topEl=r.TopElevation*304.8, beginsRiser=r.BeginsWithRiser, endsRiser=r.EndsWithRiser });\n  }\n  var lands = new List<object>();\n  foreach (var lid in s.GetStairsLandings()){ var l = doc.GetElement(lid) as Autodesk.Revit.DB.Architecture.StairsLanding; var bb=l.get_BoundingBox(null); lands.Add(new { id=lid.IntegerValue, auto=l.IsAutomaticLanding, bb=string.Format(\"{0:F0},{1:F0},{2:F0},{3:F0}\",bb.Min.X*304.8,bb.Min.Y*304.8,bb.Max.X*304.8,bb.Max.Y*304.8)}); }\n  sl.Add(new { id=s.Id.IntegerValue, c, type=s.GetTypeId().IntegerValue, baseLvl=s.get_Parameter(BuiltInParameter.STAIRS_BASE_LEVEL_PARAM).AsValueString(), topLvl=s.get_Parameter(BuiltInParameter.STAIRS_TOP_LEVEL_PARAM).AsValueString(), h=s.Height*304.8, risers=s.ActualRisersNumber, rh=s.ActualRiserHeight*304.8, td=s.ActualTreadDepth*304.8, runs, lands });\n}\nres[\"stairs\"]=sl;\nreturn res;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.340Z"
+}

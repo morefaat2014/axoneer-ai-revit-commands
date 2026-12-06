@@ -1,0 +1,66 @@
+{
+  "definition": {
+    "commandId": "links.read.link_instance_placement_snapshot",
+    "name": "Link Instance Placement Snapshot",
+    "description": "Records the placement of given link instances: origin (m), rotation, mirror, pin, type and footprint box, and optionally a plot id parameter.",
+    "aiDescription": "Records the placement of given link instances: origin (m), rotation, mirror, pin, type and footprint box, and optionally a plot id parameter.",
+    "examples": [
+      "record the placement of these link instances"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "linkIds",
+        "type": "IntegerArray",
+        "description": "Element ids of the link instances.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [
+      {
+        "name": "plotParameter",
+        "type": "String",
+        "description": "Instance parameter to report as the plot id; empty skips it.",
+        "required": false,
+        "default": ""
+      }
+    ],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.read.link_instance_placement_snapshot",
+    "lastModifiedUtc": "2026-11-26T11:58:11.5649409Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "string plotParam = Tama.Args.Get(args, \"plotParameter\", \"\").Trim();\nFunc<double,double> r = f => Math.Round(f*0.3048,4);\nvar rows = new List<object>();\nforeach (var o in (object[])args[\"linkIds\"]) {\n  var li = doc.GetElement(new ElementId(Convert.ToInt32(o))) as RevitLinkInstance;\n  if (li == null) { rows.Add(new { id = Convert.ToInt32(o), missing = true }); continue; }\n  var tr = li.GetTotalTransform();\n  var bb = li.get_BoundingBox(null);\n  double ang = Math.Round(Math.Atan2(tr.BasisX.Y, tr.BasisX.X)*180/Math.PI,4);\n  rows.Add(new {\n    id = li.Id.IntegerValue,\n    plot = (plotParam.Length > 0 ? li.LookupParameter(plotParam)?.AsString() : null),\n    type = doc.GetElement(li.GetTypeId()).Name,\n    origin = new[]{ r(tr.Origin.X), r(tr.Origin.Y), r(tr.Origin.Z) },\n    angleDeg = ang,\n    mirrored = tr.HasReflection,\n    pinned = li.Pinned,\n    bbMin = bb == null ? null : new[]{ r(bb.Min.X), r(bb.Min.Y) },\n    bbMax = bb == null ? null : new[]{ r(bb.Max.X), r(bb.Max.Y) },\n    bbCentre = bb == null ? null : new[]{ r((bb.Min.X+bb.Max.X)/2), r((bb.Min.Y+bb.Max.Y)/2) }\n  });\n}\nreturn rows;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.392Z"
+}

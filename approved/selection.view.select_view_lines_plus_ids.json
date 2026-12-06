@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "selection.view.select_view_lines_plus_ids",
+    "name": "Select View Lines Plus Elements",
+    "description": "Selects all line elements in the active view together with a given list of element ids.",
+    "aiDescription": "Selects all line elements in the active view together with a given list of element ids.",
+    "examples": [
+      "select the lines in this view and these elements"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "linkIds",
+        "type": "IntegerArray",
+        "description": "Element ids to add to the selection.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:selection.view.select_view_lines_plus_ids",
+    "lastModifiedUtc": "2026-11-26T11:44:24.0465357Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var v = doc.ActiveView;\nvar ids = new FilteredElementCollector(doc, v.Id).OfCategory(BuiltInCategory.OST_Lines).WhereElementIsNotElementType().ToElementIds().ToList();\nint lineCount = ids.Count;\nforeach (var o in (object[])args[\"linkIds\"]) ids.Add(new ElementId(Convert.ToInt32(o)));\nuidoc.Selection.SetElementIds(ids);\nreturn new { view = v.Name, lines = lineCount, links = ((object[])args[\"linkIds\"]).Length, selected = uidoc.Selection.GetElementIds().Count };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.428Z"
+}

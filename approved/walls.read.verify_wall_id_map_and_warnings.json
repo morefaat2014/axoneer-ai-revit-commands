@@ -1,0 +1,58 @@
+{
+  "definition": {
+    "commandId": "walls.read.verify_wall_id_map_and_warnings",
+    "name": "Verify Wall Id Map And Warnings",
+    "description": "Checks that each given wall id is a wall with an end within 10 mm of the given x, y (metres), and lists the warnings grouped by text.",
+    "aiDescription": "Checks that each given wall id is a wall with an end within 10 mm of the given x, y (metres), and lists the warnings grouped by text.",
+    "examples": [
+      "check these wall ids against their expected end points"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "Any",
+        "description": "List of {id, x, y}, x and y in metres.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:walls.read.verify_wall_id_map_and_warnings",
+    "lastModifiedUtc": "2026-11-24T14:20:20.1072223Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var items = (object[])args[\"items\"];\nvar res = new List<object>(); int bad = 0;\nforeach (var o in items) {\n  var d = (IDictionary<string,object>)o;\n  var id = new ElementId((int)(long)d[\"id\"]);\n  var w = doc.GetElement(id) as Wall;\n  if (w == null) { bad++; res.Add(new { id = id.IntegerValue, err = \"not a wall\" }); continue; }\n  var c = ((LocationCurve)w.Location).Curve;\n  var p0 = c.GetEndPoint(0); var p1 = c.GetEndPoint(1);\n  double ex = Convert.ToDouble(d[\"x\"]), ey = Convert.ToDouble(d[\"y\"]);\n  double dist = Math.Min(Math.Sqrt(Math.Pow(p0.X*0.3048-ex,2)+Math.Pow(p0.Y*0.3048-ey,2)), Math.Sqrt(Math.Pow(p1.X*0.3048-ex,2)+Math.Pow(p1.Y*0.3048-ey,2)));\n  if (dist > 0.01) bad++;\n  res.Add(new { id = id.IntegerValue, distM = Math.Round(dist,4) });\n}\nvar warnings = doc.GetWarnings().GroupBy(f => f.GetDescriptionText()).Select(g => new { text = g.Key, count = g.Count() }).ToList();\nreturn new { bad, res, warnings };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.362Z"
+}

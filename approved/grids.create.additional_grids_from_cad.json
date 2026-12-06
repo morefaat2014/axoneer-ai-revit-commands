@@ -1,0 +1,70 @@
+{
+  "definition": {
+    "commandId": "grids.create.additional_grids_from_cad",
+    "name": "Create Additional Grids From CAD",
+    "description": "Creates grids from a table of [name, \"V\" or \"H\", position, from, to] in mm, using the type of a reference vertical grid. Vertical grids take the length of the reference vertical grid; horizontal grids span the reference horizontal grid and the given from/to. Stops on a duplicate name.",
+    "aiDescription": "Creates grids from a table of [name, \"V\" or \"H\", position, from, to] in mm, using the type of a reference vertical grid. Vertical grids take the length of the reference vertical grid; horizontal grids span the reference horizontal grid and the given from/to. Stops on a duplicate name.",
+    "examples": [
+      "create these extra grids"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [
+      {
+        "name": "items",
+        "type": "Any",
+        "description": "List of [name, \"V\" or \"H\", position mm, from mm, to mm].",
+        "required": true
+      },
+      {
+        "name": "refVertical",
+        "type": "String",
+        "description": "Name of an existing vertical grid used for type and length.",
+        "required": true
+      },
+      {
+        "name": "refHorizontal",
+        "type": "String",
+        "description": "Name of an existing horizontal grid used for length.",
+        "required": true
+      }
+    ],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:grids.create.additional_grids_from_cad",
+    "lastModifiedUtc": "2026-11-28T17:28:02.3318728Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "manual",
+  "code": "var items=(args[\"items\"] as IEnumerable<object>).Select(o=>(o as IEnumerable<object>).ToList()).ToList();\ndouble mm=1.0/304.8;\nvar grids=new FilteredElementCollector(doc).OfClass(typeof(Grid)).Cast<Grid>().ToList();\nvar names=new HashSet<string>(grids.Select(g=>g.Name));\nvar gV=grids.First(g=>g.Name==Tama.Args.Get(args,\"refVertical\",\"\")); var gH=grids.First(g=>g.Name==Tama.Args.Get(args,\"refHorizontal\",\"\"));\nvar typeId=gV.GetTypeId();\ndouble vLo=gV.Curve.GetEndPoint(0).Y, vHi=gV.Curve.GetEndPoint(1).Y;\ndouble hLo=gH.Curve.GetEndPoint(0).X, hHi=gH.Curve.GetEndPoint(1).X;\nvar created=new List<object>();\nusing(var t=new Transaction(doc,\"Create additional grids\")){\n t.Start(); Tama.Failures.Attach(t,new Tama.Failures.SwallowWarnings());\n foreach(var it in items){\n  string name=(string)it[0]; string dr=(string)it[1]; double pos=Convert.ToDouble(it[2])*mm; double lo=Convert.ToDouble(it[3])*mm, hi=Convert.ToDouble(it[4])*mm;\n  if(names.Contains(name)) throw new Exception(\"duplicate name \"+name);\n  Line ln;\n  if(dr==\"V\") ln=Line.CreateBound(new XYZ(pos,vLo,0),new XYZ(pos,vHi,0));\n  else ln=Line.CreateBound(new XYZ(Math.Min(hLo,lo),pos,0),new XYZ(Math.Max(hHi,hi),pos,0));\n  var g=Grid.Create(doc,ln);\n  if(g.GetTypeId()!=typeId) g.ChangeTypeId(typeId);\n  g.Name=name; names.Add(name);\n  created.Add(new{name,id=g.Id.IntegerValue});\n }\n t.Commit();\n}\nreturn created;",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.441Z"
+}

@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "topo.read.selected_lines_and_texts",
+    "name": "Selected Lines And Texts",
+    "description": "Reads the selected lines (length and end points in metres) and text notes (text and position), plus the toposurface count, the active view level elevation and the base point elevations.",
+    "aiDescription": "Reads the selected lines (length and end points in metres) and text notes (text and position), plus the toposurface count, the active view level elevation and the base point elevations.",
+    "examples": [
+      "read the selected lines and texts"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:topo.read.selected_lines_and_texts",
+    "lastModifiedUtc": "2026-11-28T23:10:20.3981922Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "var ids = uidoc.Selection.GetElementIds();\nvar lines = new List<object>(); var texts = new List<object>();\nforeach (var id in ids) {\n  var e = doc.GetElement(id);\n  if (e is CurveElement ce) {\n    var c = ce.GeometryCurve;\n    var pts = c.Tessellate().Select(p => new[]{ Math.Round(p.X*0.3048,3), Math.Round(p.Y*0.3048,3), Math.Round(p.Z*0.3048,3) }).ToList();\n    lines.Add(new { id = id.IntegerValue, kind = ce.GetType().Name, style = ce.LineStyle?.Name, curve = c.GetType().Name, closed = c.IsBound ? false : true, len = Math.Round(c.Length*0.3048,2), n = pts.Count, a = pts.First(), b = pts.Last() });\n  } else if (e is TextNote tn) {\n    var p = tn.Coord;\n    texts.Add(new { id = id.IntegerValue, text = tn.Text.Trim(), x = Math.Round(p.X*0.3048,3), y = Math.Round(p.Y*0.3048,3) });\n  } else texts.Add(new { id = id.IntegerValue, other = e.GetType().Name, cat = e.Category?.Name });\n}\nvar topoTypes = new FilteredElementCollector(doc).OfCategory(BuiltInCategory.OST_Topography).WhereElementIsNotElementType().Count();\nvar lv = doc.ActiveView.GenLevel;\nreturn new { lines, texts, existingTopo = topoTypes, viewLevelElevM = lv == null ? (double?)null : Math.Round(lv.Elevation*0.3048,3), projectBase = new FilteredElementCollector(doc).OfClass(typeof(BasePoint)).Cast<BasePoint>().Select(b => new { b.IsShared, z = Math.Round(b.get_Parameter(BuiltInParameter.BASEPOINT_ELEVATION_PARAM)?.AsDouble()*0.3048 ?? 0,3) }).ToList() };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.345Z"
+}

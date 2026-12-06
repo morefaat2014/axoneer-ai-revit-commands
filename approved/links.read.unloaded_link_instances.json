@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "links.read.unloaded_link_instances",
+    "name": "Unloaded Link Instances",
+    "description": "Lists link instances whose model is not loaded, with their workset.",
+    "aiDescription": "Lists link instances whose model is not loaded, with their workset.",
+    "examples": [
+      "list the unloaded links"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Query",
+    "type": "Atomic",
+    "execution": "Read",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": false,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Trusted",
+    "confirmationRequired": false,
+    "dependencies": [],
+    "minRevitVersion": 2024,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.read.unloaded_link_instances",
+    "lastModifiedUtc": "2026-12-03T12:26:36.925423Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Query",
+  "transactionMode": "auto",
+  "code": "return new FilteredElementCollector(doc).OfClass(typeof(RevitLinkInstance)).Cast<RevitLinkInstance>().Where(i => i.GetLinkDocument() == null)\n  .Select(i => i.Id.Value + \" | \" + i.Name + \" | workset \" + doc.GetWorksetTable().GetWorkset(i.WorksetId).Name).ToList();",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.383Z"
+}

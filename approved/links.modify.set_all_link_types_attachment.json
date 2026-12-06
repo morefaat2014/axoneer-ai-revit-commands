@@ -1,0 +1,51 @@
+{
+  "definition": {
+    "commandId": "links.modify.set_all_link_types_attachment",
+    "name": "Set All Link Types To Attachment",
+    "description": "Set every top-level Revit link type in this model to Attachment (nested links can't be changed and are skipped).",
+    "aiDescription": "Set every top-level Revit link type in this model to Attachment (nested links can't be changed and are skipped).",
+    "examples": [
+      "set all link types to Attachment"
+    ],
+    "discipline": "ALL",
+    "category": "Generated",
+    "subcategory": "Action",
+    "type": "Atomic",
+    "execution": "Modify",
+    "linkAware": false,
+    "inputs": [],
+    "optionalInputs": [],
+    "output": {
+      "type": "Any",
+      "description": "Whatever the stored script returns"
+    },
+    "revitCategories": [],
+    "requiredParameters": [],
+    "permissions": {
+      "readModel": true,
+      "writeModel": true,
+      "readFiles": false,
+      "writeFiles": false,
+      "network": false,
+      "viewState": false,
+      "worksets": false
+    },
+    "trust": "Confirm",
+    "confirmationRequired": true,
+    "dependencies": [],
+    "minRevitVersion": 2021,
+    "maxRevitVersion": 0,
+    "status": "Approved",
+    "version": "1.0.1",
+    "author": "Axoneer AI",
+    "source": "AiGenerated",
+    "codeReference": "user-library:links.modify.set_all_link_types_attachment",
+    "lastModifiedUtc": "2026-12-05T01:44:30.1049198Z",
+    "allowAdditionalArguments": true
+  },
+  "mode": "Action",
+  "transactionMode": "auto",
+  "code": "var res = new List<string>();\nforeach (var t in new FilteredElementCollector(doc).OfClass(typeof(RevitLinkType)).Cast<RevitLinkType>()) {\n  if (t.IsNestedLink) { res.Add(t.Name + \" | nested, skipped (\" + t.AttachmentType + \")\"); continue; }\n  var before = t.AttachmentType;\n  if (before != AttachmentType.Attachment) t.AttachmentType = AttachmentType.Attachment;\n  res.Add(t.Name + \" | \" + before + \" -> \" + t.AttachmentType); }\nreturn new { doc = doc.Title, res };",
+  "approvedBy": "Axoneer review",
+  "approvedUtc": "2026-12-06T16:16:04.436Z"
+}
