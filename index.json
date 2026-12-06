@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "catalogVersion": "20261124-130603",
-  "generatedUtc": "2026-11-24T13:06:03.712Z",
+  "catalogVersion": "20261206-151858",
+  "generatedUtc": "2026-12-06T15:18:58.348Z",
   "commands": [
     {
       "commandId": "annotations.modify.delete_dimension_by_id",
@@ -44,6 +44,13 @@
       "sha256": "03182b1828c4c64aae347a586241faae949a0b927f16dd633e4f73bdba6e68a6",
       "sizeBytes": 3317,
       "version": "1.0.1"
+    },
+    {
+      "commandId": "doors.read.dryrun_ifc_doors_in_box",
+      "file": "approved/doors.read.dryrun_ifc_doors_in_box.json",
+      "sha256": "5708fe3316c5ad8dab67baa454998f7a0d674db10b8e0e450e90bcff2806ab0d",
+      "sizeBytes": 11994,
+      "version": "1.0.0"
     },
     {
       "commandId": "elements.read.find_imported_geometry_candidates",
