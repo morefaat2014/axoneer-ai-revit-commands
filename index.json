@@ -1,14 +1,14 @@
 {
   "format": 1,
-  "catalogVersion": "20261206-161605",
-  "generatedUtc": "2026-12-06T16:16:05.809Z",
+  "catalogVersion": "20261206-164114",
+  "generatedUtc": "2026-12-06T16:41:14.970Z",
   "commands": [
     {
       "commandId": "annotations.modify.delete_dimension_by_id",
       "file": "approved/annotations.modify.delete_dimension_by_id.json",
-      "sha256": "72f210fb9b462b29dd9cca1deaee873639324fe07dae43bf69b5de7d334af132",
-      "sizeBytes": 2327,
-      "version": "1.0.0"
+      "sha256": "9e150117d423ce6356d2f1b6102cb773485e6bce1bdf6ce6a11f2e5115f6ee0c",
+      "sizeBytes": 2325,
+      "version": "1.0.1"
     },
     {
       "commandId": "annotations.read.list_text_note_types",
@@ -55,9 +55,9 @@
     {
       "commandId": "doors.read.check_swing_and_hinge_vs_comments",
       "file": "approved/doors.read.check_swing_and_hinge_vs_comments.json",
-      "sha256": "03182b1828c4c64aae347a586241faae949a0b927f16dd633e4f73bdba6e68a6",
-      "sizeBytes": 3317,
-      "version": "1.0.1"
+      "sha256": "620ca7da549a74a34641448dcde92be351f9c1c900edb4bda0fba30e000c1429",
+      "sizeBytes": 3315,
+      "version": "1.0.2"
     },
     {
       "commandId": "doors.read.dryrun_ifc_doors_in_box",
@@ -76,30 +76,30 @@
     {
       "commandId": "elements.read.find_imported_geometry_candidates",
       "file": "approved/elements.read.find_imported_geometry_candidates.json",
-      "sha256": "0e9b7fb9e09ad59f4b7d6ad54ad07532f03a008b1ad17ffec540e317f7847b0a",
-      "sizeBytes": 3624,
-      "version": "1.0.0"
+      "sha256": "b4a6a1f3917ea941962ea72bc1daae4557110b05a5a29d00b535242942da7e24",
+      "sizeBytes": 3622,
+      "version": "1.0.1"
     },
     {
       "commandId": "elements.read.instances_and_stairs_summary",
       "file": "approved/elements.read.instances_and_stairs_summary.json",
-      "sha256": "4e79e80898e364f7421e427e283f07c0814c37e174f46f560b1a2893bf785454",
-      "sizeBytes": 2138,
-      "version": "1.0.0"
+      "sha256": "ed76ac72b8f4c595ed18fb2f76bc4e959254b94d0b3f3b560f1c89c6d729112c",
+      "sizeBytes": 2136,
+      "version": "1.0.1"
     },
     {
       "commandId": "elements.read.instances_by_level_and_z",
       "file": "approved/elements.read.instances_by_level_and_z.json",
-      "sha256": "1c23779ce721fc47c91d2c33a5828abb376db195f76ec63d4757ee8e0989a884",
-      "sizeBytes": 2421,
-      "version": "1.0.0"
+      "sha256": "31c270b264884babe021178aa38440dd5a8ff8de86f13b3570e936f492bf4717",
+      "sizeBytes": 2419,
+      "version": "1.0.1"
     },
     {
       "commandId": "elements.read.interior_objects_and_wall_heights",
       "file": "approved/elements.read.interior_objects_and_wall_heights.json",
-      "sha256": "1b4f2f11c4dcc68c0fa7d8149683cc10ee816137eef1eaad5649489b681c87c0",
-      "sizeBytes": 3065,
-      "version": "1.0.0"
+      "sha256": "17219dd247ddf117d06cf924acf9fc82cf84aef6ad1167e637f5b41e63cce684",
+      "sizeBytes": 3063,
+      "version": "1.0.1"
     },
     {
       "commandId": "elements.read.level_elements_inside_polygon",
@@ -111,16 +111,16 @@
     {
       "commandId": "families.read.find_instances_by_family_keyword",
       "file": "approved/families.read.find_instances_by_family_keyword.json",
-      "sha256": "72c8e3e28775ecf22fcc599e729ec30c3af40830ef781498e5578f266ec2ffc0",
-      "sizeBytes": 4331,
-      "version": "1.0.0"
+      "sha256": "72d35ad1a1617ca637329300eb59b35b3132f01350557d1cb76f2477d65bc5d0",
+      "sizeBytes": 4329,
+      "version": "1.0.1"
     },
     {
       "commandId": "families.read.symbols_listed_categories_v2",
       "file": "approved/families.read.symbols_listed_categories_v2.json",
-      "sha256": "31fca6a0ca77120945388bc50ec1cc1865bdedaf982218d4ca6f0de24bc88663",
-      "sizeBytes": 2763,
-      "version": "1.0.0"
+      "sha256": "81145e6c9f7e3203dd22d1fd04dabb3813ff16ac8f1fd6d845175e6af9e90295",
+      "sizeBytes": 2761,
+      "version": "1.0.1"
     },
     {
       "commandId": "family.modify.replace_directshape_from_stl",
@@ -132,16 +132,16 @@
     {
       "commandId": "family.read.inspect_selected_labels_with_captions",
       "file": "approved/family.read.inspect_selected_labels_with_captions.json",
-      "sha256": "4fc0ba1801d2700cda5f3f6231718cd8239f212944b02bae554c856fe9c87749",
-      "sizeBytes": 3247,
-      "version": "1.0.0"
+      "sha256": "2008967d4431b2040ac8ec50132ae4b78662ed920014d5b3dda4b4d7ebab1792",
+      "sizeBytes": 3245,
+      "version": "1.0.1"
     },
     {
       "commandId": "family.read.list_imported_geometry",
       "file": "approved/family.read.list_imported_geometry.json",
-      "sha256": "7c5849cb2a93ddb75e002f0bae8100e78bb0dabfc4175d31e139cc88cbeabfb4",
-      "sizeBytes": 3294,
-      "version": "1.0.0"
+      "sha256": "758ed9a5b5b799db1bf772014881d6625c9f7ed13e578f4bbf1637e5a26b025b",
+      "sizeBytes": 3292,
+      "version": "1.0.1"
     },
     {
       "commandId": "family.read.titleblock_text_layout_in_region",
@@ -160,23 +160,23 @@
     {
       "commandId": "floors.create.floors_from_polygons",
       "file": "approved/floors.create.floors_from_polygons.json",
-      "sha256": "cc6a1b9ee6a6a30305ec98260d0865352a61db0db73920340f665f937574fd73",
-      "sizeBytes": 4377,
-      "version": "1.0.1"
+      "sha256": "0728de0e0b4acb41ad465914dbd7c9172779f0e7d13ec08e3b847f2f2a66c810",
+      "sizeBytes": 4375,
+      "version": "1.0.2"
     },
     {
       "commandId": "floors.modify.move_floor_sketch_corner_to_shared_point",
       "file": "approved/floors.modify.move_floor_sketch_corner_to_shared_point.json",
-      "sha256": "737a03ff6b86cb17febb905151eb4d05e4871025fac47944be52f91a2b0c916e",
-      "sizeBytes": 5213,
-      "version": "1.0.1"
+      "sha256": "5391426394f4e394f8e42d9b39cc7ebd0e6d11fde41aa3b2ca55a177b52d1e1f",
+      "sizeBytes": 5211,
+      "version": "1.0.2"
     },
     {
       "commandId": "floors.read.floor_sketch_in_shared_coordinates",
       "file": "approved/floors.read.floor_sketch_in_shared_coordinates.json",
-      "sha256": "34d125df19d12b899093daceb02ec71b58c6e1fa1f8bb4bca049ea44ccc5f71f",
-      "sizeBytes": 3784,
-      "version": "1.0.1"
+      "sha256": "dc89e4a3ca47e52f7cbc0f42770333a49d9d1afc8118388a5b16178514e21d60",
+      "sizeBytes": 3782,
+      "version": "1.0.2"
     },
     {
       "commandId": "floors.read.floors_by_level_and_openings",
@@ -209,23 +209,23 @@
     {
       "commandId": "lines.execute.draw_pavement_edges",
       "file": "approved/lines.execute.draw_pavement_edges.json",
-      "sha256": "c8f26a748a02960b4d6c5c0764d31a6d7760f59cdf02f9bd87b24f0e9721b7da",
-      "sizeBytes": 3702,
-      "version": "1.0.1"
+      "sha256": "88fa3697b41f14f1443ed7f1b6191b749796b09125bfa62696fa313ce02308c9",
+      "sizeBytes": 3700,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.modify.offset_setback_lines_from_floor_boundary",
       "file": "approved/lines.modify.offset_setback_lines_from_floor_boundary.json",
-      "sha256": "f25e052e100a9a1eeeefbaa4fb8c40cc9842ac205564193cadaa37c329259986",
-      "sizeBytes": 6325,
-      "version": "1.0.1"
+      "sha256": "e43a377ae063757aca9c7c6c9b1f324237cdd833a840b5edd5c7c8cda926ec81",
+      "sizeBytes": 6323,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.modify.realign_setback_line_to_floor_edge",
       "file": "approved/lines.modify.realign_setback_line_to_floor_edge.json",
-      "sha256": "d7ca537e581f97c52d480dce80b508e3edf280cee06daabd1b290bf06d9aa80f",
-      "sizeBytes": 5998,
-      "version": "1.0.1"
+      "sha256": "c95fcda79a522407bac5f6c667777bf10f33686241de4bdb90b8fd6428574e16",
+      "sizeBytes": 5996,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.modify.refit_setback_lines_keep_offsets",
@@ -237,16 +237,16 @@
     {
       "commandId": "lines.modify.snap_curves_to_shared_corners",
       "file": "approved/lines.modify.snap_curves_to_shared_corners.json",
-      "sha256": "ee22c6b644029e22b022ac3aad26be629be84369dd03f8323e60e6d523544385",
-      "sizeBytes": 3872,
-      "version": "1.0.1"
+      "sha256": "b1df7065fafe444ea585176cdea573db0c78da1969e308fce08f24fe93217014",
+      "sizeBytes": 3870,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.read.curve_elements_in_shared_coordinates",
       "file": "approved/lines.read.curve_elements_in_shared_coordinates.json",
-      "sha256": "92e9082613bfefc1fb0799d32b5f04746bb5ee22b4daaa90d694b67c24dd8c4a",
-      "sizeBytes": 2721,
-      "version": "1.0.1"
+      "sha256": "c3aff6f492e56a2d55c8dc6d86ee1f6a4db8885736381ec05e50e1b005b51430",
+      "sizeBytes": 2719,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.read.lines_in_active_view",
@@ -258,16 +258,16 @@
     {
       "commandId": "lines.read.setback_lines_vs_plot_edges",
       "file": "approved/lines.read.setback_lines_vs_plot_edges.json",
-      "sha256": "72b28238d0b970cda4d1e55604018fa6040defacaff8fb7844d347f89e6a2494",
-      "sizeBytes": 3370,
-      "version": "1.0.1"
+      "sha256": "80281b5420fad4cb52f498fa8af019427cd9a40863f12cdb3ffced43e19768dd",
+      "sizeBytes": 3368,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.read.setback_offset_from_plot_dry_run",
       "file": "approved/lines.read.setback_offset_from_plot_dry_run.json",
-      "sha256": "f518c7c460aad7dec86d34556f87c2dbf06db2b4438e0bc4908472e73d686822",
-      "sizeBytes": 4841,
-      "version": "1.0.1"
+      "sha256": "58082365d905f1d96794cd142c64f1fb20097e179a8f6d27bf5ec01d81198937",
+      "sizeBytes": 4839,
+      "version": "1.0.2"
     },
     {
       "commandId": "lines.read.setback_offsets_for_plots",
@@ -342,9 +342,9 @@
     {
       "commandId": "links.read.link_model_quality_lod_sample",
       "file": "approved/links.read.link_model_quality_lod_sample.json",
-      "sha256": "7317e9c5c82c396edaa2a6f9dd5ad41aa8f337549120af1e62033af2f3a4eb99",
-      "sizeBytes": 5214,
-      "version": "1.0.1"
+      "sha256": "dba8c049b8cbcc34d64f4b1df01a088d5199ba63d31f4cea9c3c2d9a012e8bf9",
+      "sizeBytes": 5212,
+      "version": "1.0.2"
     },
     {
       "commandId": "links.read.links_shared_status_all",
@@ -377,9 +377,9 @@
     {
       "commandId": "openings.create.doors_windows_from_table",
       "file": "approved/openings.create.doors_windows_from_table.json",
-      "sha256": "33c7077c77780af9634212f96fe6439688e738deb87d2c906111957ffe3081ab",
-      "sizeBytes": 9201,
-      "version": "1.0.1"
+      "sha256": "42db0c6e5fe972c10873be320eed1c42d974283678c9d5906d183e776818c443",
+      "sizeBytes": 9199,
+      "version": "1.0.2"
     },
     {
       "commandId": "openings.execute.copy_floor_opening_to_slab",
@@ -391,30 +391,30 @@
     {
       "commandId": "openings.modify.fix_swings_and_add_infill_openings",
       "file": "approved/openings.modify.fix_swings_and_add_infill_openings.json",
-      "sha256": "11f3150f420c8ee120b97ac35c6ce2e989090e777c471d3f27a40e286ce0bfd2",
-      "sizeBytes": 7361,
-      "version": "1.0.1"
+      "sha256": "76cd729f6c59c2bdc209a02b37549513e39d23d018c75b2d24cbc9679840379d",
+      "sizeBytes": 7359,
+      "version": "1.0.2"
     },
     {
       "commandId": "parking.execute.place_bays_from_table",
       "file": "approved/parking.execute.place_bays_from_table.json",
-      "sha256": "cad4bd854d1df64031478244963173c27745f785c6e4c1b05b44209622da855e",
-      "sizeBytes": 3185,
-      "version": "1.0.1"
+      "sha256": "cd1c08d46eb417bca5b66e6bc4acd7605f448ecfa49399a32643c48fd87c7976",
+      "sizeBytes": 3183,
+      "version": "1.0.2"
     },
     {
       "commandId": "parking.modify.lower_parking_surface",
       "file": "approved/parking.modify.lower_parking_surface.json",
-      "sha256": "7ff03c6e4c74ff8e69064a7c8651a145dd98e8d8bfc188cc62ecd8f5acff1ccf",
-      "sizeBytes": 5289,
-      "version": "1.0.1"
+      "sha256": "4a095b919671bd897ffb859da436e5e610364ed048f6462566a0a962d8686e62",
+      "sizeBytes": 5287,
+      "version": "1.0.2"
     },
     {
       "commandId": "parking.modify.reset_bay_level_offset",
       "file": "approved/parking.modify.reset_bay_level_offset.json",
-      "sha256": "03b734ee6cd7964d404c52230fc6329e157cc382ea7965a41860453cafdb6f6b",
-      "sizeBytes": 2724,
-      "version": "1.0.1"
+      "sha256": "60c4adc23ae173b314bcd73ebacfcb679a5c1d69bcdad7bc8bee5d6e9d0d6e88",
+      "sizeBytes": 2722,
+      "version": "1.0.2"
     },
     {
       "commandId": "parking.read.bays_by_room",
@@ -426,51 +426,51 @@
     {
       "commandId": "project.action.move_survey_point_keep_coordinates",
       "file": "approved/project.action.move_survey_point_keep_coordinates.json",
-      "sha256": "47980b477e9e0ddc1adbacd77d29a3d46ac91b1e9c8ae71151baeae0024a3a5b",
-      "sizeBytes": 4901,
-      "version": "1.0.0"
+      "sha256": "528f86d6b6602a57fcdb1e6c3e88bf81d64235a3ea978db1345e7299ab2928db",
+      "sizeBytes": 4899,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.action.raise_all_site_elevations",
       "file": "approved/project.action.raise_all_site_elevations.json",
-      "sha256": "d0e11ec0600ed8df5a3c80e2f4a21a4c1d2caa7f9f7699fee4b4cce040bc95b7",
-      "sizeBytes": 4411,
-      "version": "1.0.0"
+      "sha256": "c83320af95a9329f612b6a3db235034bfb92dc1a84cfb695cc2cd678b50d2b13",
+      "sizeBytes": 4409,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.action.rename_current_site",
       "file": "approved/project.action.rename_current_site.json",
-      "sha256": "54464b7ea93d6e5389389c788ba79c9ac9c6af6985e60f48aa975ee6fba1ddfb",
-      "sizeBytes": 1987,
-      "version": "1.0.1"
+      "sha256": "7b45c56b4b1fe1e4e764e3d450845a025eab0b5bb6a2c2b476bb1859132bd88c",
+      "sizeBytes": 1985,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.action.set_mirrored_site_angle",
       "file": "approved/project.action.set_mirrored_site_angle.json",
-      "sha256": "019f100ac079bf941dafa408904a7c77fd1c75727ed4c03bff2592739672e007",
-      "sizeBytes": 4196,
-      "version": "1.0.1"
+      "sha256": "6e0f2b82c14efe44111d4114d004b176c085a3430611445cf18774da8e1f69a7",
+      "sizeBytes": 4194,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.action.set_secondary_site_position",
       "file": "approved/project.action.set_secondary_site_position.json",
-      "sha256": "cfa98db9f20830c88c5c387e21ec66a0e0bae4300c0d3fba510ea31efe4bea4a",
-      "sizeBytes": 4529,
-      "version": "1.0.1"
+      "sha256": "b787f18fc8ec482579ceb6275e2c8d410217a844e475471dcf784f8d8f9d5f92",
+      "sizeBytes": 4527,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.action.set_site_elevation_at_zero",
       "file": "approved/project.action.set_site_elevation_at_zero.json",
-      "sha256": "e3114bc05997462d2ea4d71c895409d725758368710996f1d1174592b3fb68bf",
-      "sizeBytes": 3080,
-      "version": "1.0.1"
+      "sha256": "07d2ca38bcb0b58d15de4f6d270b595af1ddcc5c73e058b530da22741b5b18d9",
+      "sizeBytes": 3078,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.action.translate_site_to_match_property_line",
       "file": "approved/project.action.translate_site_to_match_property_line.json",
-      "sha256": "ca3049b5f9e63f2282effda3969cdc7c074c3b9db8bbedc93899a89a7ce8e771",
-      "sizeBytes": 4598,
-      "version": "1.0.1"
+      "sha256": "7e418d45a9dee48b752f7f4771db60f5a3d0fa6aea9491cd938444704dbf557d",
+      "sizeBytes": 4596,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.modify.sync_with_central",
@@ -489,44 +489,44 @@
     {
       "commandId": "project.read.category_counts_by_level",
       "file": "approved/project.read.category_counts_by_level.json",
-      "sha256": "8ac3eb62ac449349206602a4f3fc26a594388d69437d7fb7d3e4c6b2dbc0c08b",
-      "sizeBytes": 2292,
-      "version": "1.0.0"
+      "sha256": "d5c479b077d5aea422cf1d5b9f511420d40338dfd7f3dc339531b9b2d87de660",
+      "sizeBytes": 2290,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.coordinates_and_site_links_by_titles",
       "file": "approved/project.read.coordinates_and_site_links_by_titles.json",
-      "sha256": "d98b33c0273acacb142d782bb12cf972e20241678a87aaad0bebc5b8358c2499",
-      "sizeBytes": 3751,
-      "version": "1.0.0"
+      "sha256": "a30eccbb4e33a65641e8163397f487298ecc281359c3ccf36227a8b88080d594",
+      "sizeBytes": 3749,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.coordinates_levels_worksets_audit",
       "file": "approved/project.read.coordinates_levels_worksets_audit.json",
-      "sha256": "df36ec8306889c677a14a53757b94abc8248aa33f9afdf56c743e0cce327cc1a",
-      "sizeBytes": 3454,
-      "version": "1.0.0"
+      "sha256": "170b0435d9bddd3c8d535e335e43b36e07c42bdc46335da19e97026f1eea5310",
+      "sizeBytes": 3452,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.coordinates_report_all_open_docs",
       "file": "approved/project.read.coordinates_report_all_open_docs.json",
-      "sha256": "0d62a2911c30b106531b522c3197669bcee5cd99a53f71a526e6dbd297d05f1d",
-      "sizeBytes": 4085,
-      "version": "1.0.0"
+      "sha256": "46de20d1a08604b77101cc4e5c48b8dabd497aa72c5588f850d15819d9dd31a3",
+      "sizeBytes": 4083,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.coordinates_report_by_title",
       "file": "approved/project.read.coordinates_report_by_title.json",
-      "sha256": "dfb77d9949a0e0c8488f2b79842cc048040eef861c303df7d1d689dc0073f851",
-      "sizeBytes": 4062,
-      "version": "1.0.0"
+      "sha256": "4760030577ade9387a5d70ac5e20999d2e04e9c046f69f684efa48db82d8a8ce",
+      "sizeBytes": 4060,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.find_elements_far_from_origin",
       "file": "approved/project.read.find_elements_far_from_origin.json",
-      "sha256": "7d2b1a902d4f296bce2fc8d81808ed6bc67099972f039df83da2bcb34430f66d",
-      "sizeBytes": 3289,
-      "version": "1.0.0"
+      "sha256": "51c8cebc0b2f5c15e5d1717b59ca61d880537816611176cc1c52b5b3e74235ab",
+      "sizeBytes": 3287,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.gis_attachment_status",
@@ -538,9 +538,9 @@
     {
       "commandId": "project.read.host_coordinates_and_link_placements",
       "file": "approved/project.read.host_coordinates_and_link_placements.json",
-      "sha256": "db21b5c52160540e7e9751f752dd8f8347dd7414b3d832e7bcfe970d7fed61c8",
-      "sizeBytes": 3426,
-      "version": "1.0.0"
+      "sha256": "4b3e6cb33be4b6836a48f839e25e225d4528b0a488a6d83c6510075199874d31",
+      "sizeBytes": 3424,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.list_building_types",
@@ -552,23 +552,23 @@
     {
       "commandId": "project.read.list_library_paths",
       "file": "approved/project.read.list_library_paths.json",
-      "sha256": "8f76782fdf281b0c7c4be828699596e171a492e83dbff553428e63a7d784fd7c",
-      "sizeBytes": 1596,
-      "version": "1.0.0"
+      "sha256": "615664393319629c8f0401284693b3d56abb0f54645da9a56dc78c459ac6abae",
+      "sizeBytes": 1594,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.model_inventory_for_modelling",
       "file": "approved/project.read.model_inventory_for_modelling.json",
-      "sha256": "ef960e5cd9b8afffe54e0b0b07691619419e58171f132f62645f832c12d0599a",
-      "sizeBytes": 2876,
-      "version": "1.0.0"
+      "sha256": "5cbe0f8fd2ea2499ac74594a3e9cd9fa066c86c19c31e799f80ec401bc0dfb5f",
+      "sizeBytes": 2874,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.modelling_readiness_inventory",
       "file": "approved/project.read.modelling_readiness_inventory.json",
-      "sha256": "d4d6ac443b6c00533ea4cac3fecd1e97f8225550f15c1b8197ee2cce13eba1e1",
-      "sizeBytes": 3629,
-      "version": "1.0.0"
+      "sha256": "be4a9b521cff6d3171dc32ff854293dc1714eb5e5fbb022d2300585fd193a1ce",
+      "sizeBytes": 3627,
+      "version": "1.0.1"
     },
     {
       "commandId": "project.read.open_docs_modified",
@@ -587,51 +587,51 @@
     {
       "commandId": "project.read.shared_points_to_internal_check",
       "file": "approved/project.read.shared_points_to_internal_check.json",
-      "sha256": "6a32465c41ab974dd1998bff9e98514db04f408e4625fa9a1d442ea299d726b5",
-      "sizeBytes": 2913,
-      "version": "1.0.1"
+      "sha256": "19078dc3effefb17516ba8ec136fcd49281e32164e9bf632ca6be9491f0c90d7",
+      "sizeBytes": 2911,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.read.shared_points_to_internal_with_levels_floortypes",
       "file": "approved/project.read.shared_points_to_internal_with_levels_floortypes.json",
-      "sha256": "0b79855f5a0ee6bde2830a3157c987b37cc881f655fa6c1ef0ff4efdef371bf1",
-      "sizeBytes": 3118,
-      "version": "1.0.1"
+      "sha256": "0dd77f811a0f209132a930f0a6a09b98b882fff884dfffdee1f285597e291b7d",
+      "sizeBytes": 3116,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.read.sites_by_titles_any_doc",
       "file": "approved/project.read.sites_by_titles_any_doc.json",
-      "sha256": "4f92774e1eac119f14e21c81a28895d512798f8d9d65da499c7a508fb16da3a8",
-      "sizeBytes": 2699,
-      "version": "1.0.1"
+      "sha256": "e319356959156d1f6ee2b44789733b91fc1346922f8d4335e7820ce3d93d069c",
+      "sizeBytes": 2697,
+      "version": "1.0.2"
     },
     {
       "commandId": "project.read.type_inventory_floors_stairs_railings",
       "file": "approved/project.read.type_inventory_floors_stairs_railings.json",
-      "sha256": "bcc5b40ad8e0f55b5636e5400b4971540afa07cedcf2e48c5c23e667446ef8e7",
-      "sizeBytes": 2728,
-      "version": "1.0.0"
+      "sha256": "b43a487eaffa3138a034fcfaf3076eded8ef48461e5864b7c52650d63451dca0",
+      "sizeBytes": 2726,
+      "version": "1.0.1"
     },
     {
       "commandId": "qa.read.block_summary_units_and_warnings",
       "file": "approved/qa.read.block_summary_units_and_warnings.json",
-      "sha256": "09e93290ef80a5dca2b7662c85afc13d586bbc8c37239b5c9c7cc71db8451e32",
-      "sizeBytes": 3236,
-      "version": "1.0.0"
+      "sha256": "2c69b00a959ac21a1f4e1cfd5df2349f8d9c8e0ad74c72d31e9c5dc83ca1c351",
+      "sizeBytes": 3234,
+      "version": "1.0.1"
     },
     {
       "commandId": "qa.read.handover_doc_audit",
       "file": "approved/qa.read.handover_doc_audit.json",
-      "sha256": "f9f59545b1bca0c3acf2d098fe31cd8d0dd6de5c04af66dd02281111c1faf59b",
-      "sizeBytes": 4025,
-      "version": "1.0.1"
+      "sha256": "9b142258493e4d5187d3869ea6b9f741be1e5c18f0cf70a759ddbfd694b896ab",
+      "sizeBytes": 4023,
+      "version": "1.0.2"
     },
     {
       "commandId": "qa.read.host_model_quality_lod_sample",
       "file": "approved/qa.read.host_model_quality_lod_sample.json",
-      "sha256": "59b0736f1ef233efbd84661b3ca57014d026fc39eff6d1a3aeecdfbce29858ba",
-      "sizeBytes": 4707,
-      "version": "1.0.0"
+      "sha256": "2fa71c212757c0b1507dea003ad06604ca32de6f4a62a72add3b0435fef7b023",
+      "sizeBytes": 4705,
+      "version": "1.0.1"
     },
     {
       "commandId": "rooms.create.named_rooms_at_points",
@@ -643,16 +643,16 @@
     {
       "commandId": "rooms.create.rooms_and_balustrades_from_table",
       "file": "approved/rooms.create.rooms_and_balustrades_from_table.json",
-      "sha256": "90cff22d1c905122d5959abe156ecc3d5ad4e7b6ded33c1d4c9aa5e5267aa756",
-      "sizeBytes": 6264,
-      "version": "1.0.1"
+      "sha256": "85338c33cfc8b18c7e65cee864a2091e4893b1e77fb842953b0ca9dc7119a27f",
+      "sizeBytes": 6262,
+      "version": "1.0.2"
     },
     {
       "commandId": "rooms.execute.place_rooms_and_separators",
       "file": "approved/rooms.execute.place_rooms_and_separators.json",
-      "sha256": "011e04e451ef6f6d779a21ac3fc3c2b33b95efac05982047aa8082031debb3df",
-      "sizeBytes": 4136,
-      "version": "1.0.1"
+      "sha256": "361059ab9205643ba71a9801266f2a8fe9ac21a6e1ee1afb7f0053facdfc1c51",
+      "sizeBytes": 4134,
+      "version": "1.0.2"
     },
     {
       "commandId": "rooms.modify.rename_room_by_id",
@@ -664,9 +664,9 @@
     {
       "commandId": "rooms.read.boundary_segments_with_coords",
       "file": "approved/rooms.read.boundary_segments_with_coords.json",
-      "sha256": "285d25d545e8726d729f6045f5e3548954bbe1dcaff213238a6ddf13a08ab6ce",
-      "sizeBytes": 2532,
-      "version": "1.0.0"
+      "sha256": "d6099b6c22b01444a21b095e74704943046ea8ddadbe70c2149a3a44a8d59212",
+      "sizeBytes": 2530,
+      "version": "1.0.1"
     },
     {
       "commandId": "schedules.modify.restore_filters_from_source_schedules",
@@ -685,9 +685,9 @@
     {
       "commandId": "schedules.read.list_open_docs_selection_and_schedules",
       "file": "approved/schedules.read.list_open_docs_selection_and_schedules.json",
-      "sha256": "628458a4140c836addfdb0be773bfe3e6381e2e1a3ed696dd7187003f601ed1a",
-      "sizeBytes": 2634,
-      "version": "1.0.1"
+      "sha256": "3ab40ee389bbcfaccb41742c46b39a6ac52e5687f364c4fd99ddfefc0d31dba2",
+      "sizeBytes": 2632,
+      "version": "1.0.2"
     },
     {
       "commandId": "selection.view.select_view_lines_plus_ids",
@@ -706,23 +706,23 @@
     {
       "commandId": "site.read.property_line_vs_target_shared_coords",
       "file": "approved/site.read.property_line_vs_target_shared_coords.json",
-      "sha256": "f9717c3c72d8e3694ccaece276ccd8f6b4256e63bc01b4d3ca86b1582853481f",
-      "sizeBytes": 3765,
-      "version": "1.0.1"
+      "sha256": "f4aa371f12a1aba1b2ae0c4bac565f2c0b645aaab62fbfc92ca1b9f02022e364",
+      "sizeBytes": 3763,
+      "version": "1.0.2"
     },
     {
       "commandId": "site.read.selected_property_lines_corners",
       "file": "approved/site.read.selected_property_lines_corners.json",
-      "sha256": "dae438d15ece9d491698d2c8635c8de1ae809a0af518870b011c15bd652c1d21",
-      "sizeBytes": 2917,
-      "version": "1.0.0"
+      "sha256": "4b7da62916cc5c9db764f7c3f78f62fdb1b48b917d7f782eb30f3418b1e45678",
+      "sizeBytes": 2915,
+      "version": "1.0.1"
     },
     {
       "commandId": "stairs.create.u_stairs_from_runs",
       "file": "approved/stairs.create.u_stairs_from_runs.json",
-      "sha256": "387e1bafa66fe7656023d16d64864525d77027fc5290124e1e71d130025499e6",
-      "sizeBytes": 6697,
-      "version": "1.0.1"
+      "sha256": "4ea9369396a1beef5842f129d6674028f8f91d9114d3ae143157110659ceefc8",
+      "sizeBytes": 6695,
+      "version": "1.0.2"
     },
     {
       "commandId": "stairs.modify.fit_top_run_to_levels_for_ids",
@@ -741,9 +741,9 @@
     {
       "commandId": "stairs.modify.set_stair_type_min_tread",
       "file": "approved/stairs.modify.set_stair_type_min_tread.json",
-      "sha256": "28de3813bcac667578c1fcc5e6d022cf60c1e5198c0fe043173b373d041a9422",
-      "sizeBytes": 2265,
-      "version": "1.0.1"
+      "sha256": "ea86fbd5b9a2ccafc2a8678b33f22fad0722b2e26dcd846a042cd629a7dfba37",
+      "sizeBytes": 2263,
+      "version": "1.0.2"
     },
     {
       "commandId": "stairs.modify.top_run_no_end_riser",
@@ -762,23 +762,23 @@
     {
       "commandId": "tests.read.review_route_check",
       "file": "approved/tests.read.review_route_check.json",
-      "sha256": "a61e28966773b8afac6f8ddf9c85252b0cfa9fc85b4cf164bc7f19660105171e",
-      "sizeBytes": 1631,
-      "version": "1.0.0"
+      "sha256": "52cbb83598b9920f5247c74e78cbed98e99be8af10b5771326357d47fda2b9d7",
+      "sizeBytes": 1629,
+      "version": "1.0.1"
     },
     {
       "commandId": "tests.read.review_sheet_check",
       "file": "approved/tests.read.review_sheet_check.json",
-      "sha256": "4d2764b228da88809e1474b47219302026914d7b9439c6c20ea702fa2b8cbd2c",
-      "sizeBytes": 1579,
-      "version": "1.0.0"
+      "sha256": "c5370b61e39d188e9a99618d4f9923b5d444c119266626d4af023d61fa5d2b42",
+      "sizeBytes": 1577,
+      "version": "1.0.1"
     },
     {
       "commandId": "tests.read.stage_verify_category_count",
       "file": "approved/tests.read.stage_verify_category_count.json",
-      "sha256": "c8d4afdb8745844e78e5198faa99ddb9b1a4a40010aa54109c31d0d5f494ba5a",
-      "sizeBytes": 2583,
-      "version": "1.0.0"
+      "sha256": "01f22374e5c8d4e461011d0199a4b92bec5a5530da777046306c4495f736b439",
+      "sizeBytes": 2585,
+      "version": "1.0.1"
     },
     {
       "commandId": "topo.read.selected_lines_and_texts",
@@ -790,9 +790,9 @@
     {
       "commandId": "types.read.wall_floor_stair_grid_types_v2",
       "file": "approved/types.read.wall_floor_stair_grid_types_v2.json",
-      "sha256": "0b70861da56f0af99cc039753297183b8c0f2fa58a39ff6142b76fc42a057a1e",
-      "sizeBytes": 3272,
-      "version": "1.0.0"
+      "sha256": "e5fb6cde1399c8c26e6b6da0024d2d507a9bb67c020b226a8a48d26c4a697267",
+      "sizeBytes": 3270,
+      "version": "1.0.1"
     },
     {
       "commandId": "views.modify.template_model_category_line_weight",
@@ -818,9 +818,9 @@
     {
       "commandId": "walls.create.walls_from_centreline_table",
       "file": "approved/walls.create.walls_from_centreline_table.json",
-      "sha256": "eaf0db838485097a2e65fdc09f5f7d51ed0d745fd641c6d1054b4cce25d05ef4",
-      "sizeBytes": 4987,
-      "version": "1.0.1"
+      "sha256": "70f5085c41c9532357c09fc36bfd4561596a6e1e829bc6a536c82f443ebbf939",
+      "sizeBytes": 4985,
+      "version": "1.0.2"
     },
     {
       "commandId": "walls.modify.zero_base_offset_keep_top",
@@ -846,16 +846,16 @@
     {
       "commandId": "walls.read.wall_inserts_by_ids",
       "file": "approved/walls.read.wall_inserts_by_ids.json",
-      "sha256": "5120a5dabbb04a32160cf2d4e61ccd13e17e4358cd9b58b4c722a87cbe72fbe0",
-      "sizeBytes": 2473,
-      "version": "1.0.0"
+      "sha256": "e4998149550180e70d260352c3e6e6026096075c09be28c9208d5e362844cf9a",
+      "sizeBytes": 2471,
+      "version": "1.0.1"
     },
     {
       "commandId": "walls.read.walls_by_comment_prefix",
       "file": "approved/walls.read.walls_by_comment_prefix.json",
-      "sha256": "0627838297bd42298120618a445afd348db7105315a2d2cd33d37f8aa0808603",
-      "sizeBytes": 2909,
-      "version": "1.0.0"
+      "sha256": "891d4f5bc3eed244fc1534b08b54c237b42af69aa8cb314306f427df75d8cdca",
+      "sizeBytes": 2907,
+      "version": "1.0.1"
     }
   ]
 }
